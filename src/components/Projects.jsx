@@ -3,6 +3,14 @@ import SpotifyChart from './Sportify'; // Imports your chart
 
 const projects = [
   {
+    title: "Jumia Phone Price Model",
+    description: "Predicts Nigerian smartphone listing prices from specifications parsed out of seller-written titles — 1,960 listings I scraped myself. Validated with GroupKFold grouped by model family, so no handset leaks between training and test. Ridge cuts mean absolute error 45.7% below a brand-median baseline (₦152,325 vs ₦280,692; R² 0.813 on log price). The README reports where it fails: premium phones carry R² of −0.02, and within-band ranking is poor.",
+    tags: ["Python", "scikit-learn", "GroupKFold", "Regex parsing", "Pytest"],
+    mediaType: "image",
+    mediaSrc: "/images/model_vs_baseline.png",
+    github: "https://github.com/Ayoleyi-dev/jumia-price-model"
+  },
+  {
     title: "AI Homology Modeling & HTVS Docking",
     description: "Executed a High-Throughput Virtual Screening of 88 ethnobotanicals against the Shigella dysenteriae ipaH virulence factor. Identified Sanguinarine (-8.3 kcal/mol) as a superior lead compound compared to clinical standards, mapping complex thermodynamic interactions and favorable ADME-Tox profiles.",
     tags: ["Python", "ESMFold", "AutoDock Vina", "RDKit"],
@@ -17,7 +25,7 @@ const projects = [
     tags: ["SQL", "ETL", "Power BI", "Data Warehousing"],
     mediaType: "video",
     mediaSrc: "/videos/powerbi-demo.mp4",
-    github: "https://github.com/Ayoleyi-dev/Public-Health-Data-Warehouse-Analytics-Pipeline-",
+    github: "https://github.com/Ayoleyi-dev/Public-Health-Data-Warehouse-Analytics-Pipeline",
     notion: "https://opposite-cloudberry-e53.notion.site/10facf464a654c9b9279d566b35c2cfb"
   },
   {
@@ -26,8 +34,9 @@ const projects = [
     tags: ["Python", "Folium", "Geospatial Analysis"],
     mediaType: "image",
     mediaSrc: "/images/ndvi_heatmap_output.png",
-    github: "https://github.com/Ayoleyi-dev/Agrospectra-NDVI-Analysis",
-    notion: "https://opposite-cloudberry-e53.notion.site/10facf464a654c9b9279d566b35c2cfb"
+    // Case-study link removed: it pointed at the Public Health write-up, not this project.
+    // Add a dedicated Notion page here and restore the `notion` field.
+    github: "https://github.com/Ayoleyi-dev/Agrospectra-NDVI-Analysis"
   },
   {
     title: "Spotify Exploratory Data Analysis",
@@ -35,8 +44,9 @@ const projects = [
     tags: ["React", "Recharts", "Python", "Pandas"],
     mediaType: "spotify",
     videoSrc: "/videos/spotify-demo.mp4", 
-    github: "https://github.com/Ayoleyi-dev/Spotify-EDA-project",
-    notion: "https://opposite-cloudberry-e53.notion.site/10facf464a654c9b9279d566b35c2cfb"
+    // Case-study link removed: it pointed at the Public Health write-up, not this project.
+    // Add a dedicated Notion page here and restore the `notion` field.
+    github: "https://github.com/Ayoleyi-dev/Spotify-EDA-project"
   }
 ];
 

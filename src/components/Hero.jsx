@@ -13,12 +13,16 @@ const Hero = () => {
             Ayoleyi <br className="hidden md:block"/> Gbenga-Ayodeji.
           </h1>
           <h3 className="text-xl sm:text-2xl md:text-3xl text-slate-400 font-medium">
-            Bioinformatics Scientist <span className="text-emerald-400">(CADD)</span> <br className="sm:hidden"/> & Data Analyst.
+            Data Analyst <span className="text-emerald-400">·</span> Pipelines, validation <br className="sm:hidden"/> &amp; applied modelling.
           </h3>
         </div>
 
         <p className="text-slate-400 text-base md:text-lg max-w-xl leading-relaxed mx-auto md:mx-0">
-          Majoring in Bioinformatics with a specialization in Computer-Aided Drug Design. I leverage my background in Data Analytics and Web Development to build interactive biological dashboards, scalable ETL pipelines, and custom automation bots.
+          I build data pipelines and models that hold up when someone checks them — explicit validation, honest baselines, and documented limitations. Final-year Biochemistry at the University of Lagos, with research work in computer-aided drug design.
+        </p>
+
+        <p className="text-slate-500 text-sm md:text-base max-w-xl leading-relaxed mx-auto md:mx-0 border-l-2 border-emerald-500/40 pl-4">
+          Most recent: a price model on 1,960 phone listings I scraped myself, validated so no handset leaks between train and test — <span className="text-slate-300">45.7% below the baseline&apos;s error</span>, with the failure cases written up rather than hidden.
         </p>
 
         {/* Social Links for Recruiters */}
