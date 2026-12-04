@@ -22,7 +22,7 @@ const Hero = () => {
         </p>
 
         <p className="text-slate-500 text-sm md:text-base max-w-xl leading-relaxed mx-auto md:mx-0 border-l-2 border-emerald-500/40 pl-4">
-          Most recent: a price model on 1,960 phone listings I scraped myself, validated so no handset leaks between train and test — <span className="text-slate-300">45.7% below the baseline&apos;s error</span>, with the failure cases written up rather than hidden.
+          Most recent: a price model on 1,890 phone listings I scraped and cleaned myself, validated so no handset leaks between train and test — <span className="text-slate-300">43.4% below the baseline&apos;s error</span>, with the failure cases written up rather than hidden.
         </p>
 
         {/* Social Links for Recruiters */}

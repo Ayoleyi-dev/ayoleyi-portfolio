@@ -4,11 +4,11 @@ import SpotifyChart from './Sportify'; // Imports your chart
 const projects = [
   {
     title: "Jumia Phone Price Model",
-    description: "Predicts Nigerian smartphone listing prices from specifications parsed out of seller-written titles — 1,960 listings I scraped myself. Validated with GroupKFold grouped by model family, so no handset leaks between training and test. Ridge cuts mean absolute error 45.7% below a brand-median baseline (₦152,325 vs ₦280,692; R² 0.813 on log price). The README reports where it fails: premium phones carry R² of −0.02, and within-band ranking is poor.",
+    description: "Predicts Nigerian smartphone listing prices from specifications parsed out of seller-written titles, on 1,890 phones I scraped and cleaned myself. Validated with GroupKFold grouped by model family, so no handset leaks between training and test. Gradient boosting cuts mean absolute error 43.4% below a brand-median baseline (₦155,936 vs ₦275,623; R² 0.819 on log price). The README documents where it breaks: premium phones carry R² of −0.19, and within-band ranking is poor.",
     tags: ["Python", "scikit-learn", "GroupKFold", "Regex parsing", "Pytest"],
     mediaType: "image",
     mediaSrc: "/images/model_vs_baseline.png",
-    github: "https://github.com/Ayoleyi-dev/jumia-price-model"
+    github: "https://github.com/Ayoleyi-dev/Jumia-Phone-Market-Webscraping-EDA#predicting-listing-prices"
   },
   {
     title: "AI Homology Modeling & HTVS Docking",
