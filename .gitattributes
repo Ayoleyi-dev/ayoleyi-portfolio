@@ -1,0 +1,29 @@
+# Text files are stored with LF in the repository and checked out with LF,
+# so line endings stay consistent across machines and a one-line edit never
+# shows up as a whole-file diff.
+* text=auto eol=lf
+
+# Explicitly textual
+*.jsx    text eol=lf
+*.js     text eol=lf
+*.css    text eol=lf
+*.html   text eol=lf
+*.json   text eol=lf
+*.md     text eol=lf
+*.svg    text eol=lf
+
+# Binary: never line-ending converted, never diffed as text
+*.png    binary
+*.jpg    binary
+*.jpeg   binary
+*.gif    binary
+*.ico    binary
+*.webp   binary
+*.pdf    binary
+*.mp4    binary
+*.webm   binary
+*.mov    binary
+*.woff   binary
+*.woff2  binary
+*.ttf    binary
+*.eot    binary
