@@ -14,6 +14,21 @@ const projects = [
     github: `${GH}/Jumia-Phone-Market-Webscraping-EDA#predicting-listing-prices`,
   },
   {
+    title: 'My Musical DNA: Cross-Platform Streaming Analytics',
+    description:
+      "End-to-end analytics engineering on my own listening history: 61,568 records from Spotify's Extended Streaming History and a Google Takeout of YouTube Music. A Python ETL loads a SQLite star schema built from its DDL, with separate fact tables because YouTube logs no play duration. 43 automated checks reconcile every raw row (zero unaccounted) and block personal data from the published folder. Only aggregates go public. The analysis found seven alternating platform eras rather than one migration, and showed that featured credits add 39.3 hours to Juice WRLD's 95.9 as lead artist. I then tested a planned earbud purchase against how I actually listen.",
+    tags: ['Python', 'SQL / SQLite', 'Data modelling', 'pandas', 'Pytest'],
+    mediaType: 'image',
+    mediaSrc: '/images/musical_dna_overview.png',
+    github: `${GH}/My_Musical_DNA-_ANALYSIS`,
+    links: [
+      {
+        label: 'Read Case Study →',
+        href: `${GH}/My_Musical_DNA-_ANALYSIS/blob/main/reports/executive_summary.md`,
+      },
+    ],
+  },
+  {
     title: 'Dangote Cement: Financial Modelling & Valuation',
     description:
       "Independent equity research on Dangote Cement (NGX: DANGCEM) from audited FY2023–FY2025 statements. I reconciled the accounts, built three linked FY2026–2030 forecast scenarios, and valued the business with a DCF and peer multiples against BUA Cement and Lafarge Africa. The methods disagree sharply (DCF base ₦389.64 per share vs peer P/E ₦1,472.27), so I didn't average them into a price target; the report explains why and what needs calibrating first. Every figure reproduces from Python scripts with built-in checks.",
