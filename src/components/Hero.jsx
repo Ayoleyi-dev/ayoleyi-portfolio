@@ -17,12 +17,17 @@ const Hero = () => {
           </h3>
         </div>
 
+        <p className="text-emerald-300/90 font-semibold text-sm md:text-base max-w-xl mx-auto md:mx-0 flex items-center gap-2 justify-center md:justify-start">
+          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Currently Data Analyst at She Drives
+        </p>
+
         <p className="text-slate-400 text-base md:text-lg max-w-xl leading-relaxed mx-auto md:mx-0">
-          I build data pipelines and models that hold up when someone checks them — explicit validation, honest baselines, and documented limitations. Final-year Biochemistry at the University of Lagos, with research work in computer-aided drug design.
+          I run analytics and investor reporting for a women-focused ride-hailing startup, and previously helped set up analytics from scratch at Diams. I build data pipelines and models that hold up when someone checks them — explicit validation, honest baselines, and documented limitations. Final-year Biochemistry at the University of Lagos, with research work in computer-aided drug design.
         </p>
 
         <p className="text-slate-500 text-sm md:text-base max-w-xl leading-relaxed mx-auto md:mx-0 border-l-2 border-emerald-500/40 pl-4">
-          Most recent: a price model on 1,890 phone listings I scraped and cleaned myself, validated so no handset leaks between train and test — <span className="text-slate-300">43.4% below the baseline&apos;s error</span>, with the failure cases written up rather than hidden.
+          Featured project: a price model on 1,890 phone listings I scraped and cleaned myself, validated so no handset leaks between train and test — <span className="text-slate-300">43.4% below the baseline&apos;s error</span>, with the failure cases written up rather than hidden.
         </p>
 
         {/* Social Links for Recruiters */}
@@ -45,16 +50,16 @@ const Hero = () => {
           </a>
         </div>
 
-        {/* 4 STANDARDIZED RESUME DOWNLOADS */}
+        {/* 4 STANDARDIZED RESUME DOWNLOADS (Data Analyst first: current target role) */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-3 mt-4 md:mt-6">
-          <a href="/Ayoleyi_Comprehensive_CV.pdf" download className="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-3 py-2.5 md:px-4 md:py-3 rounded-lg text-center transition-colors shadow-lg shadow-emerald-500/20 text-xs sm:text-sm">
-            Comprehensive CV
+          <a href="/Ayoleyi_Data_Analytics_CV.pdf" download className="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-3 py-2.5 md:px-4 md:py-3 rounded-lg text-center transition-colors shadow-lg shadow-emerald-500/20 text-xs sm:text-sm">
+            Data Analyst CV
+          </a>
+          <a href="/Ayoleyi_Comprehensive_CV.pdf" download className="border border-slate-600 hover:border-emerald-500 text-slate-300 hover:text-emerald-400 font-semibold px-3 py-2.5 md:px-4 md:py-3 rounded-lg text-center transition-all bg-slate-900/50 text-xs sm:text-sm">
+            Comprehensive
           </a>
           <a href="/Ayoleyi_Bioinformatics_CADD_CV.pdf" download className="border border-slate-600 hover:border-emerald-500 text-slate-300 hover:text-emerald-400 font-semibold px-3 py-2.5 md:px-4 md:py-3 rounded-lg text-center transition-all bg-slate-900/50 text-xs sm:text-sm">
             Bioinformatics
-          </a>
-          <a href="/Ayoleyi_Data_Analytics_CV.pdf" download className="border border-slate-600 hover:border-emerald-500 text-slate-300 hover:text-emerald-400 font-semibold px-3 py-2.5 md:px-4 md:py-3 rounded-lg text-center transition-all bg-slate-900/50 text-xs sm:text-sm">
-            Data Analytics
           </a>
           <a href="/Ayoleyi_Web_Development_CV.pdf" download className="border border-slate-600 hover:border-emerald-500 text-slate-300 hover:text-emerald-400 font-semibold px-3 py-2.5 md:px-4 md:py-3 rounded-lg text-center transition-all bg-slate-900/50 text-xs sm:text-sm">
             Web Dev

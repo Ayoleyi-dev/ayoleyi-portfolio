@@ -9,8 +9,8 @@ function App() {
     <div className="min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-emerald-500 selection:text-slate-900">
       <main className="max-w-5xl mx-auto px-4 sm:px-6 py-8 md:py-12 lg:py-20 flex flex-col gap-16 md:gap-24">
         <Hero />
-        <Projects />
         <Experience />
+        <Projects />
         <Contact />
       </main>
     </div>
