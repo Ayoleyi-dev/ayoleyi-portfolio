@@ -23,7 +23,7 @@ export const cvs = [
 export const projects = [
   {
     id: 'shigella',
-    group: 'Bioinformatics projects',
+    group: 'Bioinformatics & health',
     chart: 'shigella',
     finding: '88 plant compounds, screened by computer. Sanguinarine scored tighter than the antibiotic.',
     name: 'Shigella ipaH virtual screening, built with ESMFold, AutoDock Vina and RDKit',
@@ -39,7 +39,7 @@ export const projects = [
   },
   {
     id: 'bromate',
-    group: 'Bioinformatics projects',
+    group: 'Bioinformatics & health',
     chart: 'bromate',
     finding: 'Banned in 2003, bromate is still in 62% of loaves. The noodles’ real problem is salt, not cancer.',
     name: 'Dietary exposure assessment of Nigerian bread and instant noodles, built with Python and pandas',
