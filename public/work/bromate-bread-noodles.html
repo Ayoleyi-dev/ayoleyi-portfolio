@@ -123,6 +123,35 @@ footer { background: var(--night); color: var(--powder); }
 footer .wrap { padding-block: 2.5rem; }
 footer a { color: var(--gold); }
 
+/* Sticky section nav. Phone only: on a wide screen the page is short
+   enough to scan and the nav would just take up room. It sits after the
+   hero, so it scrolls with the page until it reaches the top. */
+.secnav { display: none; }
+
+@media (max-width: 52rem) {
+  .secnav {
+    display: block; position: sticky; top: 0; z-index: 20;
+    background: var(--night);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .secnav-scroll {
+    display: flex; margin: 0; padding: 0 0.5rem; list-style: none;
+    overflow-x: auto; overscroll-behavior-x: contain;
+    scrollbar-width: none; -ms-overflow-style: none;
+  }
+  .secnav-scroll::-webkit-scrollbar { display: none; }
+  .secnav a {
+    display: inline-flex; align-items: center; white-space: nowrap;
+    min-height: 2.9rem; padding: 0 0.7rem;
+    font-size: 0.88rem; font-weight: 600; color: var(--powder);
+    text-decoration: none; border-bottom: 2px solid transparent;
+  }
+  .secnav a[aria-current="true"] { color: var(--gold); border-bottom-color: var(--gold); }
+  .secnav a:focus-visible { outline-color: var(--gold); outline-offset: -3px; }
+  /* Anchors must clear the sticky bar. */
+  html { scroll-padding-top: 3.1rem; }
+}
+
 /* On a phone a three-column table of sentences is unreadable: it either
    scrolls sideways (and readers never discover it) or squeezes to a
    column of single words. Stack each claim into its own card instead.
@@ -190,9 +219,21 @@ footer a { color: var(--gold); }
   </div>
 </header>
 
+<nav class="secnav" aria-label="Sections of this article">
+  <ul class="secnav-scroll">
+    <li><a href="#findings">Findings</a></li>
+    <li><a href="#bread">Bread</a></li>
+    <li><a href="#method">Method</a></li>
+    <li><a href="#noodles">Noodles</a></li>
+    <li><a href="#myths">Myth check</a></li>
+    <li><a href="#limits">Limits</a></li>
+    <li><a href="#thanks">Thanks</a></li>
+  </ul>
+</nav>
+
 <main>
 
-<section>
+<section id="findings">
   <div class="wrap">
     <p class="kicker">The short version</p>
     <h2 class="section-title" style="margin-top:0.6rem">Four numbers that flip the story</h2>
@@ -222,7 +263,7 @@ footer a { color: var(--gold); }
   </div>
 </section>
 
-<section>
+<section id="bread">
   <div class="wrap">
     <p class="kicker">Bread</p>
     <h2 class="section-title" style="margin-top:0.6rem">Forget GMO rumours. An illegal chemical is still in the dough.</h2>
@@ -259,7 +300,7 @@ footer a { color: var(--gold); }
   </div>
 </section>
 
-<section>
+<section id="method">
   <div class="wrap">
     <p class="kicker">How safety is judged</p>
     <h2 class="section-title" style="margin-top:0.6rem">Why you can't score salt and carcinogens on the same scale</h2>
@@ -299,7 +340,7 @@ footer a { color: var(--gold); }
   </div>
 </section>
 
-<section>
+<section id="noodles">
   <div class="wrap">
     <p class="kicker">Instant noodles</p>
     <h2 class="section-title" style="margin-top:0.6rem">Not a cancer story. A salt story.</h2>
@@ -384,7 +425,7 @@ footer a { color: var(--gold); }
   </div>
 </section>
 
-<section>
+<section id="myths">
   <div class="wrap">
     <p class="kicker">Myth check</p>
     <h2 class="section-title" style="margin-top:0.6rem">What we say vs. what the evidence shows</h2>
@@ -453,7 +494,7 @@ footer a { color: var(--gold); }
   </div>
 </section>
 
-<section class="limits on-dark">
+<section class="limits on-dark" id="limits">
   <div class="wrap">
     <p class="kicker">Being honest about the gaps</p>
     <h2 class="section-title" style="margin-top:0.6rem">What this study cannot prove</h2>
@@ -486,7 +527,7 @@ footer a { color: var(--gold); }
   </div>
 </section>
 
-<section class="thanks">
+<section class="thanks" id="thanks">
   <div class="wrap">
     <p class="kicker">Acknowledgements</p>
     <h2 class="section-title" style="margin-top:0.6rem">With thanks</h2>
@@ -536,6 +577,71 @@ footer a { color: var(--gold); }
     </p>
   </div>
 </footer>
+
+<script>
+// Marks the section you are reading in the sticky nav, and keeps that chip
+// scrolled into view. Progressive enhancement: without JS the nav is still
+// a working list of anchors.
+(function () {
+  var nav = document.querySelector('.secnav');
+  if (!nav) return;
+
+  var links = {};
+  nav.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    links[a.getAttribute('href').slice(1)] = a;
+  });
+  var sections = Object.keys(links)
+    .map(function (id) { return document.getElementById(id); })
+    .filter(Boolean);
+  if (!sections.length) return;
+
+  var smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var current = null;
+
+  function activate(id) {
+    if (id === current) return;
+    current = id;
+    Object.keys(links).forEach(function (key) {
+      if (key === id) links[key].setAttribute('aria-current', 'true');
+      else links[key].removeAttribute('aria-current');
+    });
+    // Only pull the chip into view when the nav is actually stuck.
+    var chip = links[id];
+    var bar = nav.querySelector('.secnav-scroll');
+    if (!chip || !bar || bar.scrollWidth <= bar.clientWidth) return;
+    var left = chip.offsetLeft - (bar.clientWidth - chip.offsetWidth) / 2;
+    bar.scrollTo({ left: Math.max(0, left), behavior: smooth ? 'smooth' : 'auto' });
+  }
+
+  // The section you are reading is the LAST one whose top has passed under
+  // the sticky bar - not the topmost one still on screen, which would stay
+  // stuck on whichever section started highest.
+  function update() {
+    var line = nav.getBoundingClientRect().height + 12;
+    var best = sections[0].id;
+    for (var i = 0; i < sections.length; i++) {
+      if (sections[i].getBoundingClientRect().top <= line) best = sections[i].id;
+    }
+    // At the very bottom, the last section is the one being read even if
+    // it never cleared the line.
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+      best = sections[sections.length - 1].id;
+    }
+    activate(best);
+  }
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () { ticking = false; update(); });
+  }
+
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  update();
+})();
+</script>
 
 </body>
 </html>
