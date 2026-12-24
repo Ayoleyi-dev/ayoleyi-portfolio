@@ -39,7 +39,11 @@
 
 @layer components {
   .wrap { width: 100%; max-width: 74rem; margin-inline: auto; padding-inline: 1.25rem; }
-  .section-title { font-size: clamp(2.1rem, 5vw, 3.25rem); line-height: 1.08; }
+  .section-head { position: relative; border-top: 1px solid var(--color-rule); padding-top: 1.15rem; }
+  .section-head::before { content: ""; position: absolute; top: -2px; left: 0; width: 2.75rem; height: 3px; background: var(--color-brass); }
+  .on-dark .section-head { border-top-color: color-mix(in oklab, var(--color-powder) 32%, transparent); }
+  .on-dark .section-head::before { background: var(--color-gold); }
+  .section-title { font-size: clamp(1.95rem, 4.2vw, 2.9rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; }
   .link { display: inline-block; padding-block: 0.6rem; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; text-decoration-color: currentColor; }
   .link:hover { text-decoration-thickness: 2px; }
   .button { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0.7rem 1.4rem; font-weight: 600; border-radius: 2px; cursor: pointer; }

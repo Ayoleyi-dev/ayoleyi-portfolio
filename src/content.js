@@ -23,7 +23,7 @@ export const cvs = [
 export const projects = [
   {
     id: 'shigella',
-    group: 'Bioinformatics',
+    group: 'Bioinformatics projects',
     chart: 'shigella',
     finding: '88 plant compounds, screened by computer. Sanguinarine scored tighter than the antibiotic.',
     name: 'Shigella ipaH virtual screening, built with ESMFold, AutoDock Vina and RDKit',
@@ -39,7 +39,7 @@ export const projects = [
   },
   {
     id: 'bromate',
-    group: 'Bioinformatics',
+    group: 'Bioinformatics projects',
     chart: 'bromate',
     finding: 'Banned in 2003, bromate is still in 62% of loaves. The noodles’ real problem is salt, not cancer.',
     name: 'Dietary exposure assessment of Nigerian bread and instant noodles, built with Python and pandas',
@@ -55,7 +55,7 @@ export const projects = [
   },
   {
     id: 'jumia',
-    group: 'Data work',
+    group: 'Data projects',
     chart: 'jumia',
     finding: 'Predicting phone prices with 43% less error',
     name: 'Jumia phone price model, built with Python and scikit-learn',
@@ -68,7 +68,7 @@ export const projects = [
   },
   {
     id: 'dangote',
-    group: 'Data work',
+    group: 'Data projects',
     chart: 'dangote',
     finding: 'Two ways to value Dangote Cement, with answers 3.8 times apart',
     name: 'Equity research, built with Python, with DAX measures for Power BI',
@@ -84,7 +84,7 @@ export const projects = [
   },
   {
     id: 'music',
-    group: 'Data work',
+    group: 'Data projects',
     chart: 'music',
     finding: 'I didn’t switch music apps once. The lead changed hands six times.',
     name: 'My Musical DNA, built with Python, SQL and SQLite',

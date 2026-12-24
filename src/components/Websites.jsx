@@ -5,14 +5,14 @@ import Links from './Links';
 const Websites = () => (
   <section id="websites" className="on-dark bg-slate text-cloud">
     <div className="wrap py-16 sm:py-24">
-      <h2 className="section-title">Websites I’ve built</h2>
+      <h2 className="section-head section-title">Websites I’ve built</h2>
       <div className="mt-10 grid gap-x-10 gap-y-14 sm:mt-14 lg:grid-cols-3">
         {websites.map((w) => (
           <article key={w.name}>
             <a href={w.links[0].href} target="_blank" rel="noreferrer" className="block" tabIndex={-1} aria-hidden="true">
               <img src={w.image} alt="" width={w.size[0]} height={w.size[1]} loading="lazy" className="aspect-[8/5] w-full object-cover object-top" />
             </a>
-            <h3 className="mt-5 text-3xl leading-tight">{w.name}</h3>
+            <h3 className="mt-5 text-[1.6rem] leading-snug">{w.name}</h3>
             <p className="mt-2 max-w-[36rem] text-powder">{w.summary}</p>
             <details className="more mt-2">
               <summary>How it works</summary>

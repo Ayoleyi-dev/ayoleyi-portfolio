@@ -3,7 +3,7 @@ import { education, roles } from '../content';
 
 const Experience = () => (
   <section id="experience" className="wrap py-16 sm:py-24">
-    <h2 className="section-title">Experience</h2>
+    <h2 className="section-head section-title">Experience</h2>
     <ol className="mt-8">
       {roles.map((r) => (
         <li key={r.org} className="grid gap-x-10 gap-y-1 border-t border-rule py-5 lg:grid-cols-[17rem_1fr] lg:items-baseline">

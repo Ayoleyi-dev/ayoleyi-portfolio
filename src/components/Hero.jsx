@@ -16,10 +16,10 @@ const Hero = () => (
         <div className="lg:w-[56%]">
           <h1>
             <span className="block font-sans text-lg font-semibold tracking-normal text-powder md:sr-only">Ayoleyi Gbenga-Ayodeji</span>
-            <span className="mt-1 block text-[clamp(1.95rem,3.9vw,3.05rem)] leading-[1.1]">Bioinformatics &amp; data developer in Lagos, turning biological and business records into tools and numbers you can check.</span>
+            <span className="mt-1 block text-[clamp(2.1rem,4.6vw,3.6rem)] leading-[1.08]">Turning biological and business data into tools and numbers you can trust.</span>
           </h1>
           <p className="mt-6 max-w-[34rem] text-powder">
-            I run computational drug screening in Python, and the analytics and investor reporting at She Drives. I work across SQL, Python, Power BI and full-stack web apps.
+            I’m a Lagos-based bioinformatics analyst and developer. I build Python pipelines for computational drug screening and analysis, work in data analytics and engineering with SQL and Power BI, and ship full-stack web apps. From molecular screening to dashboards.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <a href={mainCv} download className="button bg-gold text-night hover:bg-cloud">Download CV</a>

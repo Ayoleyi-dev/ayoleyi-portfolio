@@ -13,7 +13,7 @@ const Project = ({ p }) => {
   return (
     <article aria-labelledby={p.id} className="grid gap-x-14 gap-y-6 lg:grid-cols-[5fr_6fr] lg:grid-rows-[auto_1fr]">
       <div>
-        <h3 id={p.id} className="text-[clamp(1.85rem,3.6vw,2.6rem)] leading-[1.12]">{p.finding}</h3>
+        <h3 id={p.id} className="text-[clamp(1.55rem,2.9vw,2.1rem)] leading-[1.18]">{p.finding}</h3>
         <p className="mt-3 text-soft">{p.name}</p>
         <p className="mt-4 max-w-[36rem]">{p.summary}</p>
       </div>
@@ -45,7 +45,7 @@ const Work = () => (
   <section id="work" className="wrap py-16 sm:py-24">
     {groups.map((g, i) => (
       <div key={g} className={i ? 'mt-20 sm:mt-28' : ''}>
-        <h2 className="section-title">{g}</h2>
+        <h2 className="section-head section-title">{g}</h2>
         <div className="mt-10 flex flex-col gap-20 sm:mt-14 sm:gap-28">
           {projects.filter((p) => p.group === g).map((p) => <Project key={p.id} p={p} />)}
         </div>
