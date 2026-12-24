@@ -1,4 +1,4 @@
-﻿// Every word and number on the site lives here. Each claim must match the linked work.
+// Every word and number on the site lives here. Each claim must match the linked work.
 const GH = 'https://github.com/Ayoleyi-dev';
 const MA = 'https://ayoleyi-dev.github.io/Marvelous-Ascent';
 
@@ -41,13 +41,13 @@ export const projects = [
     id: 'bromate',
     group: 'Bioinformatics & health',
     chart: 'bromate',
-    finding: 'Banned in 2003, bromate is still in 62% of loaves. The noodlesâ€™ real problem is salt, not cancer.',
+    finding: 'Banned in 2003, bromate is still in 62% of loaves. The noodles’ real problem is salt, not cancer.',
     name: 'Dietary exposure assessment of Nigerian bread and instant noodles, built with Python and pandas',
     summary:
-      'Everyone warns about â€œGMO breadâ€ and cancer-causing Indomie. I checked 100 published lab measurements and photographed an actual Nigerian noodle pack instead. The rumours mostly fell apart â€” the real risks are an illegal baking chemical still turning up in Benin City bread, and a single â‚¦400 pack using 94% of a dayâ€™s salt.',
+      'Everyone warns about “GMO bread” and cancer-causing Indomie. I checked 100 published lab measurements and photographed an actual Nigerian noodle pack instead. The rumours mostly fell apart — the real risks are an illegal baking chemical still turning up in Benin City bread, and a single ₦400 pack using 94% of a day’s salt.',
     limit: 'The bread figures are an upper estimate from one city, not a nationwide count.',
     checked:
-      'Bromate gives a safety buffer â€” a margin of exposure â€” of 11 to 267 against the 10,000 that regulators want; daily bread intake is modelled as an upper bound from Nigerian wheat supply, and the bromate reference dose is provisional, so the ordering is solid but the exact figures are not. Margin-of-exposure and percentage-of-limit results are reported side by side and never combined, because they rest on different assumptions. My extraction of the source table reproduces exactly the 15 samples above 10 Âµg/g that the paperâ€™s own discussion reports. Sixteen limitations were registered before the results were finalised, each named against the claim it threatens; four were later closed by obtaining primary data, including photographing a Nigerian pack after foreign retailer listings disagreed with each other. The pack declares salt rather than sodium, so sodium is derived at Ã—0.3934 and checked back against the labelâ€™s own printed daily value. Two discrepancies in the source table have been raised with its authors; a sensitivity analysis shows neither affects the result.',
+      'Bromate gives a safety buffer — a margin of exposure — of 11 to 434 against the 10,000 that regulators want, depending on whether you take a typical loaf or the sample mean, and a typical or heavy bread eater. Bread intake is measured from GHS-Panel Wave 5 rather than assumed. The bromate reference dose is provisional, so the ordering is solid and the exact figures are not. Margin-of-exposure and percentage-of-limit results are reported side by side and never combined, because they rest on different assumptions. My extraction of the source table reproduces exactly the 15 samples above 10 µg/g that the paper’s own discussion reports. Sixteen limitations were registered before the results were finalised, each named against the claim it threatens; four were later closed by obtaining primary data, including photographing a Nigerian pack after foreign retailer listings disagreed with each other. The pack declares salt rather than sodium, so sodium is derived at ×0.3934 and checked back against the label’s own printed daily value. Two discrepancies in the source table have been raised with its authors; a sensitivity analysis shows neither affects the result.',
     links: [
       { label: 'Read the case study', href: '/work/bromate-bread-noodles.html' },
       { label: 'View the code', href: `${GH}/bromate-acrylamide-exposure-study` },
@@ -60,10 +60,10 @@ export const projects = [
     finding: 'Predicting phone prices with 43% less error',
     name: 'Jumia phone price model, built with Python and scikit-learn',
     summary:
-      'On average my model misses the real price by â‚¦155,936. Going by the brandâ€™s median price misses by â‚¦275,623. I scraped and cleaned the 1,890 listings behind it myself.',
+      'On average my model misses the real price by ₦155,936. Going by the brand’s median price misses by ₦275,623. I scraped and cleaned the 1,890 listings behind it myself.',
     limit: 'It struggles with premium phones.',
     checked:
-      'Phones are grouped by model family, so the model is only ever tested on handsets it has never seen. RÂ² is 0.819 on log price, but âˆ’0.19 for the most expensive quarter, and it is poor at ranking phones of similar price. A simpler ridge model had a slightly lower average miss (â‚¦154,171) and did worse on the other four measures.',
+      'Phones are grouped by model family, so the model is only ever tested on handsets it has never seen. R² is 0.819 on log price, but −0.19 for the most expensive quarter, and it is poor at ranking phones of similar price. A simpler ridge model had a slightly lower average miss (₦154,171) and did worse on the other four measures.',
     links: [{ label: 'View the code', href: `${GH}/Jumia-Phone-Market-Webscraping-EDA#predicting-listing-prices` }],
   },
   {
@@ -73,7 +73,7 @@ export const projects = [
     finding: 'Two ways to value Dangote Cement, with answers 3.8 times apart',
     name: 'Equity research, built with Python, with DAX measures for Power BI',
     summary:
-      'A cash-flow forecast puts a share at â‚¦390. Comparing the company with BUA Cement and Lafarge Africa puts it at â‚¦1,472. I reported the gap instead of averaging it into a price target.',
+      'A cash-flow forecast puts a share at ₦390. Comparing the company with BUA Cement and Lafarge Africa puts it at ₦1,472. I reported the gap instead of averaging it into a price target.',
     limit: 'These are model outputs from an independent case study, not investment advice.',
     checked:
       'I reconciled the audited FY2023 to FY2025 statements, then built three linked forecasts for FY2026 to FY2030. Every figure can be reproduced from Python scripts with built-in checks. The forecast depends heavily on a provisional discount rate and the comparison uses only two companies, so both need more work before anyone relies on them.',
@@ -86,13 +86,13 @@ export const projects = [
     id: 'music',
     group: 'Data projects',
     chart: 'music',
-    finding: 'I didnâ€™t switch music apps once. The lead changed hands six times.',
+    finding: 'I didn’t switch music apps once. The lead changed hands six times.',
     name: 'My Musical DNA, built with Python, SQL and SQLite',
     summary:
-      'I modelled 61,568 records of my own listening on Spotify and YouTube Music. Month by month, they show seven alternating spells instead of one clean move. I ran it to settle a purchase, and the mix pointed to Ankerâ€™s Soundcore Liberty 4 Pro at â‚¦143,000 over the cheaper Liberty 5.',
-    limit: 'YouTube doesnâ€™t log play time, so the two apps are never added together.',
+      'I modelled 61,568 records of my own listening on Spotify and YouTube Music. Month by month, they show seven alternating spells instead of one clean move. I ran it to settle a purchase, and the mix pointed to Anker’s Soundcore Liberty 4 Pro at ₦143,000 over the cheaper Liberty 5.',
+    limit: 'YouTube doesn’t log play time, so the two apps are never added together.',
     checked:
-      '43 automated checks account for every raw row and stop personal data from reaching the published folder. Each app has its own fact table in a SQLite star schema, because one records time and the other doesnâ€™t. Only totals are public.',
+      '43 automated checks account for every raw row and stop personal data from reaching the published folder. Each app has its own fact table in a SQLite star schema, because one records time and the other doesn’t. Only totals are public.',
     links: [
       { label: 'Read the summary', href: `${GH}/My_Musical_DNA-_ANALYSIS/blob/main/reports/executive_summary.md` },
       { label: 'View the code', href: `${GH}/My_Musical_DNA-_ANALYSIS` },
@@ -107,7 +107,7 @@ export const websites = [
     size: [1280, 800],
     alt: 'GetStudyTools home page, with a list of study tools and a worked CGPA example',
     summary:
-      '25 free study tools for students on cheap phones and slow data. Thereâ€™s no sign-up, and what they type stays on their device unless they look up a source.',
+      '25 free study tools for students on cheap phones and slow data. There’s no sign-up, and what they type stays on their device unless they look up a source.',
     more: 'Grading and admission rules link to the official page they came from. Where a university publishes no formula, the site says so. Over 230 unit tests and an automated browser run-through check it. It launched in December 2026, so I make no traffic claims yet.',
     links: [
       { label: 'Visit the site', href: 'https://getstudytools.com' },
@@ -122,7 +122,7 @@ export const websites = [
     summary:
       'A gallery and shop for a digital artist, with more than 200 works. The server sets every print price and checks each Paystack payment before an order goes out.',
     more: 'Payments are confirmed against the saved order, including through a signed webhook. Visitors choose whether analytics can count them. 39 automated tests cover orders, analytics and newsletter sign-ups.',
-    credit: 'Artwork Â© SonofIAM',
+    credit: 'Artwork © SonofIAM',
     links: [
       { label: 'Visit the site', href: 'https://www.sonofiam.com' },
       { label: 'Read the case study', href: `${MA}/work/sonofiam.html` },
@@ -208,7 +208,7 @@ export const roles = [
     role: 'Data analyst',
     org: 'Diams',
     dates: 'Aug to Oct 2026',
-    text: 'Helped set up analytics from the ground up. The marketing analysis was used to improve the companyâ€™s strategy.',
+    text: 'Helped set up analytics from the ground up. The marketing analysis was used to improve the company’s strategy.',
   },
   {
     role: 'Assistant tutor, data analysis',
