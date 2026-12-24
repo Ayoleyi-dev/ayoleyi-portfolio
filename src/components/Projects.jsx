@@ -95,6 +95,19 @@ const products = [
     ],
   },
   {
+    title: 'SonofIAM: Art Portfolio & Shop',
+    description:
+      'The live website I built for SonofIAM, a digital artist and illustrator. An exhibition-style homepage leads into a gallery of more than 200 works and a shop for prints and digital downloads. The print checkout never trusts the browser: the server sets each price, saves the order, then checks the Paystack payment against it, including through a signed webhook, before anything goes to fulfilment. Visitors choose whether analytics can count them, and 39 automated tests cover orders, analytics and newsletter sign-ups.',
+    tags: ['JavaScript', 'Node.js', 'Paystack', 'Redis', 'Vercel'],
+    mediaType: 'image',
+    mediaSrc: '/images/sonofiam_home.webp',
+    caption: 'Artwork © SonofIAM.',
+    links: [
+      { label: 'Open the Live Site →', href: 'https://www.sonofiam.com' },
+      { label: 'Read Case Study →', href: `${MA}/work/sonofiam.html` },
+    ],
+  },
+  {
     title: 'Suprema Livestock Platform (Working Demo)',
     description:
       'A working demo for Suprema Livestock & Genetics in Lagos: a customer storefront, a tablet reception kiosk and a staff dashboard that share one set of records. A FastAPI and SQLite backend computes every price and enforces the rules, such as one reservation per animal and stock that can never go negative. Without a backend, the same rules run in the browser, which is how the public demo works. Each staff role, from owner to farm worker, gets its own panels and KPIs. All animals, customers, orders and figures are sample data, and payments are simulated.',
