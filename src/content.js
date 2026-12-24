@@ -41,13 +41,13 @@ export const projects = [
     id: 'bromate',
     group: 'Bioinformatics',
     chart: 'bromate',
-    finding: 'Banned in 2003, bromate is still in 62% of loaves. The noodles’ real problem is sodium, not cancer.',
+    finding: 'Banned in 2003, bromate is still in 62% of loaves. The noodles’ real problem is salt, not cancer.',
     name: 'Dietary exposure assessment of Nigerian bread and instant noodles, built with Python and pandas',
     summary:
-      'I extracted 100 per-sample bromate measurements from a published table, then put bromate, acrylamide and sodium on their proper assessment frameworks. Bromate gives a margin of exposure of 11 to 267 against a concern threshold of 10,000. One ₦400 noodle pack carries 94% of the WHO daily sodium limit.',
-    limit: 'The bread intake term is an upper bound, not an estimate, and the bromate reference dose is provisional.',
+      'Everyone warns about “GMO bread” and cancer-causing Indomie. I checked 100 published lab measurements and photographed an actual Nigerian noodle pack instead. The rumours mostly fell apart — the real risks are an illegal baking chemical still turning up in Benin City bread, and a single ₦400 pack using 94% of a day’s salt.',
+    limit: 'The bread figures are an upper estimate from one city, not a nationwide count.',
     checked:
-      'The margin-of-exposure and percentage-of-target results are reported side by side and never combined, because they rest on different assumptions. My extraction of the source table reproduces exactly the 15 samples above 10 µg/g that the paper’s own discussion reports. Eleven limitations were registered before the results were finalised, each named against the claim it threatens; four were later closed by obtaining primary data, including photographing a Nigerian pack after foreign retailer listings disagreed with each other. The pack declares salt rather than sodium, so sodium is derived at ×0.3934 and checked back against the label’s own printed daily value. Two discrepancies in the source table have been raised with its authors; a sensitivity analysis shows neither affects the result.',
+      'Bromate gives a safety buffer — a margin of exposure — of 11 to 267 against the 10,000 that regulators want; daily bread intake is modelled as an upper bound from Nigerian wheat supply, and the bromate reference dose is provisional, so the ordering is solid but the exact figures are not. Margin-of-exposure and percentage-of-limit results are reported side by side and never combined, because they rest on different assumptions. My extraction of the source table reproduces exactly the 15 samples above 10 µg/g that the paper’s own discussion reports. Eleven limitations were registered before the results were finalised, each named against the claim it threatens; four were later closed by obtaining primary data, including photographing a Nigerian pack after foreign retailer listings disagreed with each other. The pack declares salt rather than sodium, so sodium is derived at ×0.3934 and checked back against the label’s own printed daily value. Two discrepancies in the source table have been raised with its authors; a sensitivity analysis shows neither affects the result.',
     links: [
       { label: 'Read the case study', href: '/work/bromate-bread-noodles.html' },
       { label: 'View the code', href: `${GH}/bromate-acrylamide-exposure-study` },

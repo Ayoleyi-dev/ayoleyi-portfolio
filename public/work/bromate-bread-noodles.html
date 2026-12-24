@@ -123,6 +123,40 @@ footer { background: var(--night); color: var(--powder); }
 footer .wrap { padding-block: 2.5rem; }
 footer a { color: var(--gold); }
 
+/* On a phone a three-column table of sentences is unreadable: it either
+   scrolls sideways (and readers never discover it) or squeezes to a
+   column of single words. Stack each claim into its own card instead.
+   The header row is hidden visually but kept for assistive tech. */
+@media (max-width: 52rem) {
+  .tablewrap { overflow-x: visible; }
+  table { min-width: 0; }
+  thead th {
+    position: absolute; width: 1px; height: 1px;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  tbody tr {
+    display: block; background: var(--cloud);
+    padding: 1.1rem 1.2rem; margin-bottom: 0.9rem;
+  }
+  tbody td { display: block; border: 0; padding: 0; }
+  tbody td + td { margin-top: 0.55rem; }
+  tbody td:first-child { font-weight: 650; font-size: 1.05rem; }
+  td.verdict { white-space: normal; font-size: 0.82rem;
+               letter-spacing: 0.07em; text-transform: uppercase; }
+}
+
+/* Tap targets and comfortable reading on small screens. */
+@media (max-width: 40rem) {
+  body { font-size: 1.02rem; }
+  section { padding-block: 2.75rem; }
+  .hero .wrap { padding-block: 2.75rem 3.25rem; }
+  .hero .standfirst { font-size: 1.1rem; }
+  figure { padding: 0.85rem; }
+  .finding { padding: 1.35rem; }
+  .top .wrap { gap: 0.35rem; }
+  .top a, footer a.link { min-height: 2.75rem; display: inline-flex; align-items: center; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }

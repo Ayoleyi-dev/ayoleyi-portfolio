@@ -102,33 +102,50 @@ const docking = [
   { label: 'Allicin', value: -3.6 },
 ];
 
-// Share of loaves with measurable bromate, from Table 1 of Osemwowa & Pohjanvirta (2023).
-// 50 loaves per city; the detection limit is 0.77 µg/g.
-const bromate = [
-  { label: 'Benin City, Nigeria', note: 'worst loaf over 1000 µg/g', value: 62, main: true },
-  { label: 'Helsinki, Finland', note: 'worst loaf 5.3 µg/g', value: 16 },
-];
+/* Percentages of a real 100%, so these bars sit in a full-width rail: the
+   rail is what makes "62 out of every 100 loaves" readable at a glance.
+   The other charts on this page compare unbounded magnitudes (naira,
+   kcal/mol), where a rail would invent a ceiling that isn't there. */
+const Meter = ({ label, note, value, main }) => (
+  <li>
+    <div className="flex items-baseline justify-between gap-4">
+      <span className={main ? 'font-semibold' : 'text-soft'}>
+        {label}
+        {note && <span className="font-normal text-soft">, {note}</span>}
+      </span>
+      <span className={`font-display text-xl whitespace-nowrap sm:text-2xl ${main ? 'text-brass-text' : ''}`}>{value}%</span>
+    </div>
+    <div className="mt-1.5 h-5 bg-rule/50">
+      <div className={`h-full ${main ? 'bg-brass' : 'bg-haze'}`} style={{ width: `${value}%` }} />
+    </div>
+  </li>
+);
 
+// Bread: Table 1 of Osemwowa & Pohjanvirta (2023), 50 loaves per city.
+// Noodles: the printed label of a 120 g Indomie Chicken Super Pack.
 export const BromateChart = () => (
-  <Figure
-    title="Loaves containing a banned additive"
-    note="50 loaves per city, each tested twice. Potassium bromate has been banned in Nigeria since 2003 and in the EU since 1992."
-  >
-    <ul className="flex flex-col gap-5">
-      {bromate.map((r) => (
-        <li key={r.label}>
-          <div className="flex items-baseline justify-between gap-4">
-            <span className={r.main ? 'font-semibold' : 'text-soft'}>
-              {r.label}
-              {r.note && <span className="font-normal text-soft">, {r.note}</span>}
-            </span>
-            <span className={`font-display text-xl whitespace-nowrap sm:text-2xl ${r.main ? 'text-brass-text' : ''}`}>{r.value}%</span>
-          </div>
-          <div className={`mt-1.5 h-5 ${r.main ? 'bg-brass' : 'bg-haze'}`} style={{ width: `${r.value}%` }} />
-        </li>
-      ))}
-    </ul>
-  </Figure>
+  <div>
+    <Figure
+      title="Loaves containing a banned additive"
+      note="50 loaves per city, each tested twice. Potassium bromate has been banned in Nigeria since 2003 and in the EU since 1992."
+    >
+      <ul className="flex flex-col gap-5">
+        <Meter label="Benin City, Nigeria" note="worst loaf over 1,000 µg/g" value={62} main />
+        <Meter label="Helsinki, Finland" note="worst loaf 5.3 µg/g" value={16} />
+      </ul>
+    </Figure>
+
+    <hr className="my-7 border-0 border-t border-rule" />
+
+    <Figure
+      title="A day's salt used up by one noodle pack"
+      note="Share of the WHO 2,000 mg adult daily limit. The same pack declares no bromate and no TBHQ."
+    >
+      <ul className="flex flex-col gap-5">
+        <Meter label="120 g Super Pack" note="1,888 mg sodium" value={94} main />
+      </ul>
+    </Figure>
+  </div>
 );
 
 export const ShigellaChart = () => (
