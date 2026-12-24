@@ -1,1 +1,67 @@
 @import "tailwindcss";
+
+@font-face { font-family: Ysabeau; src: url(/fonts/ysabeau.woff2) format("woff2"); font-weight: 300 600; font-display: swap; }
+@font-face { font-family: Ysabeau; src: url(/fonts/ysabeau-naira.woff2) format("woff2"); font-weight: 300 600; font-display: swap; unicode-range: U+20A6; }
+@font-face { font-family: Hanken; src: url(/fonts/hanken.woff2) format("woff2"); font-weight: 400 650; font-display: swap; }
+/* Hanken has no naira sign, so it borrows the one from Ysabeau. */
+@font-face { font-family: Hanken; src: url(/fonts/ysabeau-naira.woff2) format("woff2"); font-weight: 400 650; font-display: swap; unicode-range: U+20A6; size-adjust: 106%; }
+
+/* The colours come from the portrait: its slate backdrop, the powder-blue shirt and the brass crest.
+   Brass marks the one thing to look at in each view. Everything else stays quiet. */
+@theme {
+  --font-display: Ysabeau, "Gill Sans", Candara, sans-serif;
+  --font-sans: Hanken, "Segoe UI", system-ui, sans-serif;
+  --color-night: #1d262f;
+  --color-slate: #2b3843;
+  --color-slate-lift: #394854;
+  --color-powder: #bccad8;
+  --color-mist: #e2e6e9;
+  --color-cloud: #edf0f2;
+  --color-ink: #1d262f;
+  --color-soft: #4a5865;
+  --color-rule: #c3ccd3;
+  --color-haze: #a3b0bb;
+  --color-brass: #a0682c;
+  --color-brass-text: #7f4f1b;
+  --color-gold: #d3a86c;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; -webkit-text-size-adjust: 100%; }
+  body { background: var(--color-mist); color: var(--color-ink); font-size: 1.0625rem; line-height: 1.6; font-variant-numeric: lining-nums; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 400; text-wrap: balance; letter-spacing: -0.01em; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid var(--color-brass); outline-offset: 3px; }
+  .on-dark :focus-visible { outline-color: var(--color-gold); }
+  summary { cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+}
+
+@layer components {
+  .wrap { width: 100%; max-width: 74rem; margin-inline: auto; padding-inline: 1.25rem; }
+  .section-title { font-size: clamp(2.1rem, 5vw, 3.25rem); line-height: 1.08; }
+  .link { display: inline-block; padding-block: 0.6rem; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; text-decoration-color: currentColor; }
+  .link:hover { text-decoration-thickness: 2px; }
+  .button { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0.7rem 1.4rem; font-weight: 600; border-radius: 2px; cursor: pointer; }
+  .more > summary { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 2.75rem; font-weight: 600; }
+  .more > summary::before { content: ""; width: 0.55rem; height: 0.55rem; border-right: 2px solid; border-bottom: 2px solid; transform: translateY(-0.12rem) rotate(45deg); transition: transform 0.18s; }
+  .more[open] > summary::before { transform: translateY(0.12rem) rotate(225deg); }
+
+  /* The portrait sits in the page with no frame: its own backdrop is the page colour. */
+  .hero { background: linear-gradient(180deg, #1f2831 0%, #2a3640 45%, #2e3a43 100%); }
+  .portrait { -webkit-mask-image: linear-gradient(180deg, #000 52%, transparent 94%); mask-image: linear-gradient(180deg, #000 52%, transparent 94%); }
+  @media (min-width: 60rem) {
+    .portrait { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 26%, #000 92%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 26%, #000 92%, transparent 100%); }
+  }
+
+  .slider { appearance: none; width: 100%; height: 2.75rem; background: transparent; cursor: pointer; }
+  .slider::-webkit-slider-runnable-track { height: 4px; background: var(--color-haze); }
+  .slider::-moz-range-track { height: 4px; background: var(--color-haze); }
+  .slider::-webkit-slider-thumb { appearance: none; width: 1.75rem; height: 1.75rem; margin-top: -0.75rem; border-radius: 50%; background: var(--color-night); border: 3px solid var(--color-cloud); }
+  .slider::-moz-range-thumb { width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--color-night); border: 3px solid var(--color-cloud); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

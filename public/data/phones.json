@@ -1,0 +1,182 @@
+[
+ {
+  "name": "Samsung Galaxy S22 Ultra 5G",
+  "ram": 12,
+  "storage": 256,
+  "screen": 6.8,
+  "battery": null,
+  "price": 622300,
+  "model": 489304
+ },
+ {
+  "name": "Vivo Y29",
+  "ram": 8,
+  "storage": 256,
+  "screen": 6.68,
+  "battery": 6500,
+  "price": 297099,
+  "model": 346891
+ },
+ {
+  "name": "Oppo A5 Pro",
+  "ram": 8,
+  "storage": 256,
+  "screen": 6.67,
+  "battery": 5000,
+  "price": 354000,
+  "model": 354129
+ },
+ {
+  "name": "Tecno Spark 9 Pro",
+  "ram": 4,
+  "storage": 128,
+  "screen": 6.6,
+  "battery": 5000,
+  "price": 189999,
+  "model": 167125
+ },
+ {
+  "name": "Poco M7",
+  "ram": 6,
+  "storage": 128,
+  "screen": 6.9,
+  "battery": null,
+  "price": 174705,
+  "model": 178193
+ },
+ {
+  "name": "Tecno Spark 8P",
+  "ram": 4,
+  "storage": 128,
+  "screen": 6.6,
+  "battery": 5000,
+  "price": 350000,
+  "model": 173964
+ },
+ {
+  "name": "Samsung Galaxy A03s",
+  "ram": 3,
+  "storage": 32,
+  "screen": 6.5,
+  "battery": 5000,
+  "price": 245000,
+  "model": 161404
+ },
+ {
+  "name": "Samsung Galaxy S25 Plus 5G",
+  "ram": 12,
+  "storage": 256,
+  "screen": 6.7,
+  "battery": null,
+  "price": 1200000,
+  "model": 760985
+ },
+ {
+  "name": "itel Power 70",
+  "ram": 8,
+  "storage": 128,
+  "screen": 6.67,
+  "battery": 6000,
+  "price": 123287,
+  "model": 144464
+ },
+ {
+  "name": "Google Pixel 8a 5G",
+  "ram": 8,
+  "storage": 128,
+  "screen": 6.1,
+  "battery": null,
+  "price": 600000,
+  "model": 746540
+ },
+ {
+  "name": "Villaon V40",
+  "ram": 4,
+  "storage": 32,
+  "screen": 6.52,
+  "battery": 4000,
+  "price": 100000,
+  "model": 81083
+ },
+ {
+  "name": "Vivo Y04",
+  "ram": 4,
+  "storage": 128,
+  "screen": 6.56,
+  "battery": 5000,
+  "price": 155999,
+  "model": 146154
+ },
+ {
+  "name": "C Idea C10",
+  "ram": 3,
+  "storage": 64,
+  "screen": 6.79,
+  "battery": null,
+  "price": 73114,
+  "model": 83412
+ },
+ {
+  "name": "Samsung Galaxy A16 5G",
+  "ram": 4,
+  "storage": 128,
+  "screen": 6.7,
+  "battery": 5000,
+  "price": 298000,
+  "model": 256689
+ },
+ {
+  "name": "C Idea C11",
+  "ram": 3,
+  "storage": 64,
+  "screen": 6.79,
+  "battery": null,
+  "price": 73114,
+  "model": 91412
+ },
+ {
+  "name": "Google Pixel 10 5G",
+  "ram": 12,
+  "storage": 256,
+  "screen": 6.3,
+  "battery": null,
+  "price": 1200000,
+  "model": 1182390
+ },
+ {
+  "name": "Tecno Camon 30 5G",
+  "ram": 8,
+  "storage": 512,
+  "screen": 6.78,
+  "battery": 5000,
+  "price": 589999,
+  "model": 679516
+ },
+ {
+  "name": "Samsung Galaxy A71 5G",
+  "ram": 6,
+  "storage": 128,
+  "screen": 6.7,
+  "battery": 4500,
+  "price": 330000,
+  "model": 308337
+ },
+ {
+  "name": "Samsung Galaxy Note 8",
+  "ram": 6,
+  "storage": 64,
+  "screen": 6.3,
+  "battery": null,
+  "price": 225000,
+  "model": 291129
+ },
+ {
+  "name": "itel A50C",
+  "ram": 4,
+  "storage": 32,
+  "screen": 6.6,
+  "battery": 4000,
+  "price": 95990,
+  "model": 83851
+ }
+]

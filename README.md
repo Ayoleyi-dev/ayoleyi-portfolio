@@ -1,7 +1,7 @@
 # Ayoleyi Gbenga-Ayodeji — Portfolio
 
 Personal portfolio site and CVs. Live at **https://ayoleyi-portfolio.vercel.app**.
-Built with React, Vite, Tailwind CSS, Framer Motion and Recharts. Vercel deploys automatically on every push to `main`.
+Built with React, Vite and Tailwind CSS. Vercel deploys automatically on every push to `main`.
 
 ## Quick start
 
@@ -18,14 +18,19 @@ npm run cv         # rebuild the four CV PDFs from cv/*.html
 ```text
 ├── index.html              Page title, search and social-preview tags
 ├── src/
-│   ├── App.jsx             Section order: Hero → Experience → Projects → Contact
+│   ├── content.js          All words, numbers and links except the headline and charts (start here)
+│   ├── index.css           Colours, fonts and shared styles
+│   ├── App.jsx             Section order: Hero → Work → Websites → More work → Experience → Contact
 │   └── components/
-│       ├── Hero.jsx        Name, headline, current role, social links, CV buttons
-│       ├── Experience.jsx  Work history timeline (edit the `roles` list at the top)
-│       ├── Projects.jsx    Featured projects, products & web builds, "More Projects" (edit the lists at the top)
-│       └── Contact.jsx     Closing call-to-action, CV downloads, social links
+│       ├── Hero.jsx        Portrait, headline, current role, CV button
+│       ├── Work.jsx        The three main projects
+│       ├── Charts.jsx      Their charts, with the figures in the code
+│       ├── GuessPrice.jsx  The "Guess a phone's price" game
+│       └── ...             Nav, Websites, MoreWork, Experience, Contact, Links
 ├── public/                 Served as-is from the site root
 │   ├── Ayoleyi_*_CV.pdf    The four downloadable CVs (generated — don't edit directly)
+│   ├── data/phones.json    The 20 phones in the game, from the Jumia model's out-of-fold predictions
+│   ├── fonts/              Ysabeau and Hanken Grotesk, cut down to the characters used
 │   ├── images/             Project images and profile photo
 │   └── videos/             Project demo videos
 └── cv/                     Editable CV sources (see cv/README.md)
@@ -35,15 +40,16 @@ npm run cv         # rebuild the four CV PDFs from cv/*.html
 
 | I want to… | Edit |
 |---|---|
-| Add or change a job | `roles` list in `src/components/Experience.jsx` — newest first; set `current: true` on the present role |
-| Add or change a project | `projects` (big analytics cards), `products` (live sites and builds) or `moreProjects` (small cards) in `src/components/Projects.jsx` |
-| Update the GetStudyTools counts (tools, questions, tests) | `products` in `Projects.jsx`, the hero in `Hero.jsx`, and the web development and comprehensive CVs |
-| Add a project image | Put it in `public/images/`, then set `mediaSrc: '/images/your-file.png'` |
+| Add or change a job | `roles` in `src/content.js`, newest first |
+| Add or change a project | `projects` (the main three, each with a chart in `Charts.jsx`), `websites` or `moreWork` in `src/content.js` |
+| Update the GetStudyTools counts (tools, tests) | `websites` in `src/content.js`, and the web development and comprehensive CVs |
+| Use a new symbol or accented letter | The fonts only hold basic Latin and ₦, so anything else shows in a fallback font |
+| Add a website image | Put it in `public/images/`, then set `image` and `size` in `websites` |
 | Change headline / current role | `src/components/Hero.jsx` |
 | Change the Google / LinkedIn preview text | the three `description` tags in `index.html` |
 | Update a CV | `cv/*.html`, then `npm run cv` |
 
-**Keep the site and CVs in sync:** when a job or project changes, update both `src/components/` and the matching `cv/*.html` files in the same commit.
+**Keep the site and CVs in sync:** when a job or project changes, update both `src/content.js` and the matching `cv/*.html` files in the same commit.
 
 ## Publishing workflow
 

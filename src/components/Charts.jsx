@@ -1,0 +1,94 @@
+import React from 'react';
+import { naira } from '../format';
+
+const Figure = ({ title, note, children }) => (
+  <figure className="m-0">
+    <figcaption className="font-semibold">{title}</figcaption>
+    <div className="mt-5">{children}</div>
+    {note && <p className="mt-5 text-[0.95rem] text-soft">{note}</p>}
+  </figure>
+);
+
+/** Labelled bars. `rows`: { label, value, note?, main? }. The main row is the one in brass. */
+export const Bars = ({ rows, max }) => {
+  const top = max ?? Math.max(...rows.map((r) => r.value));
+  return (
+    <ul className="flex flex-col gap-5">
+      {rows.map((r) => (
+        <li key={r.label}>
+          <div className="flex items-baseline justify-between gap-4">
+            <span className={r.main ? 'font-semibold' : 'text-soft'}>{r.label}{r.note && <span className="text-soft font-normal">, {r.note}</span>}</span>
+            <span className={`font-display text-xl whitespace-nowrap sm:text-2xl ${r.main ? 'text-brass-text' : ''}`}>{naira(r.value)}</span>
+          </div>
+          <div className={`mt-1.5 h-5 transition-[width] duration-500 ${r.main ? 'bg-brass' : 'bg-haze'}`} style={{ width: `${Math.max(1, (r.value / top) * 100)}%` }} />
+        </li>
+      ))}
+    </ul>
+  );
+};
+
+export const JumiaChart = () => (
+  <Figure title="Average miss for each phone" note="Shorter is better. Tested on 1,890 real listings.">
+    <Bars rows={[
+      { label: 'Brand’s median price', value: 275623 },
+      { label: 'My model', value: 155936, main: true },
+    ]} />
+  </Figure>
+);
+
+// Naira per share, from the Dangote Cement repo README.
+const SCALE = 1900;
+const pct = (v) => `${(v / SCALE) * 100}%`;
+const Range = ({ label, values, from, to, dot, main }) => (
+  <li>
+    <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+      <span className={main ? 'font-semibold' : 'text-soft'}>{label}</span>
+      <span className={`font-display text-xl sm:text-2xl ${main ? 'text-brass-text' : ''}`}>{values}</span>
+    </div>
+    <div className="relative mt-1.5 h-5 bg-rule/50">
+      <div className={`absolute inset-y-0 ${main ? 'bg-brass' : 'bg-haze'}`} style={{ left: pct(from), width: pct(to - from) }} />
+      {dot && <div className="absolute inset-y-0 w-1 bg-ink" style={{ left: pct(dot) }} />}
+    </div>
+  </li>
+);
+
+export const DangoteChart = () => (
+  <Figure title="Value of one share" note="The dark lines mark the two figures being compared: the base forecast and the price-to-earnings result.">
+    <ul className="flex flex-col gap-5">
+      <Range label="Cash-flow forecast" values="₦229 to ₦497" from={228.68} to={497.04} dot={389.64} />
+      <Range label="Compared with rivals" values="₦1,472 to ₦1,793" from={1472.27} to={1792.57} dot={1472.27} />
+      <Range label="The gap" values="3.8 times" from={389.64} to={1472.27} main />
+    </ul>
+  </Figure>
+);
+
+// Leading platform by month, October 2023 (month 0) to November 2026. No clear leader in November 2023.
+const MONTHS = 38;
+const spells = {
+  Spotify: [[2, 11, 'Dec 2023 to Oct 2024'], [18, 3, 'Apr to Jun 2025'], [23, 10, 'Sep 2025 to Jun 2026']],
+  'YouTube Music': [[0, 1, 'Oct 2023'], [13, 5, 'Nov 2024 to Mar 2025'], [21, 2, 'Jul to Aug 2025'], [33, 5, 'Jul to Nov 2026']],
+};
+
+export const MusicChart = () => (
+  <Figure title="Which app led each month" note="October 2023 to November 2026. Each app is compared with its own busiest month.">
+    <div className="flex flex-col gap-5">
+      {Object.entries(spells).map(([app, runs]) => (
+        <div key={app}>
+          <div className={app === 'Spotify' ? 'text-soft' : 'font-semibold'}>{app}</div>
+          <div className="relative mt-1.5 h-9 bg-rule/50">
+            {runs.map(([start, length, when]) => (
+              <div key={start} title={when} className={`absolute inset-y-0 ${app === 'Spotify' ? 'bg-haze' : 'bg-brass'}`} style={{ left: `${(start / MONTHS) * 100}%`, width: `calc(${(length / MONTHS) * 100}% - 2px)` }}>
+                <span className="sr-only">{when}. </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+      <div aria-hidden="true" className="relative -mt-3 h-6 text-[0.95rem] text-soft">
+        {[[3, '2024'], [15, '2025'], [27, '2026']].map(([m, y]) => (
+          <span key={y} className="absolute border-l border-soft pl-1.5 leading-5" style={{ left: `${(m / MONTHS) * 100}%` }}>{y}</span>
+        ))}
+      </div>
+    </div>
+  </Figure>
+);
