@@ -1,4 +1,4 @@
-# Ayoleyi Gbenga-Ayodeji — Portfolio
+# Ayoleyi Gbenga-Ayodeji Marvelous — Portfolio
 
 Personal portfolio site and CVs. Live at **https://ayoleyi-portfolio.vercel.app**.
 Built with React, Vite and Tailwind CSS. Vercel deploys automatically on every push to `main`.

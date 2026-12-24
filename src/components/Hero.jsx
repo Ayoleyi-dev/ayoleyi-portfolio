@@ -6,7 +6,7 @@ const Hero = () => (
     <div className="relative mx-auto max-w-[100rem]">
       <img
         src="/images/portrait.webp"
-        alt="Ayoleyi Gbenga-Ayodeji"
+        alt="Mr. Ayoleyi Gbenga-Ayodeji Marvelous"
         width="842"
         height="772"
         fetchPriority="high"
@@ -15,7 +15,7 @@ const Hero = () => (
       <div className="wrap relative -mt-5 pb-12 lg:mt-0 lg:flex lg:min-h-[min(44rem,calc(100svh-3.5rem))] lg:items-center lg:py-16">
         <div className="lg:w-[56%]">
           <h1>
-            <span className="block font-sans text-lg font-semibold tracking-normal text-powder md:sr-only">Ayoleyi Gbenga-Ayodeji</span>
+            <span className="block font-sans text-lg font-semibold tracking-normal text-powder md:sr-only">Mr. Ayoleyi Gbenga-Ayodeji Marvelous</span>
             <span className="mt-1 block text-[clamp(2.1rem,4.6vw,3.6rem)] leading-[1.08]">Turning biological and business data into tools and numbers you can trust.</span>
           </h1>
           <p className="mt-6 max-w-[34rem] text-powder">
