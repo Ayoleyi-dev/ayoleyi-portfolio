@@ -29,7 +29,7 @@ const Contact = () => {
         </a>
       </div>
 
-      <div className="flex justify-center gap-6 mt-8">
+      <div className="flex flex-wrap justify-center gap-6 mt-8">
         <a href="mailto:ayoleyi05@gmail.com" className="text-slate-400 hover:text-emerald-400 font-medium">Email</a>
         <a href="https://github.com/Ayoleyi-dev" target="_blank" rel="noreferrer" className="text-slate-400 hover:text-emerald-400 font-medium">GitHub</a>
         <a href="https://www.linkedin.com/in/ayoleyi-gbenga-ayodeji-aa99b6395/" target="_blank" rel="noreferrer" className="text-slate-400 hover:text-emerald-400 font-medium">LinkedIn</a>

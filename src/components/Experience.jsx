@@ -39,6 +39,8 @@ const roles = [
   {
     role: 'Data Analyst Consultant',
     org: 'Silver Lue',
+    meta: 'Project-based',
+    dates: '2025 – 2026',
     points: [
       'Analysed marketing campaigns and strategy performance, turning campaign metrics into recommendations for more effective strategies.',
     ],
@@ -46,8 +48,10 @@ const roles = [
   {
     role: 'Full-Stack Developer & Data Analyst',
     org: 'Sonofiam (sonofiam.com)',
+    meta: 'Project-based',
+    dates: '2025 – 2026',
     points: [
-      "Built and deployed the brand's custom e-commerce website.",
+      "Built and deployed the brand's custom e-commerce website, including a Paystack checkout with server-side payment verification.",
       'Ran marketing, user-behaviour and financial analysis, and used it to set product pricing ranges on the site.',
     ],
   },

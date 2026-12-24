@@ -26,6 +26,10 @@ const Hero = () => {
           I run analytics and investor reporting for a women-focused ride-hailing startup, and previously helped set up analytics from scratch at Diams. I build data pipelines and models that hold up when someone checks them — explicit validation, honest baselines, and documented limitations. Final-year Biochemistry at the University of Lagos, with research work in computer-aided drug design.
         </p>
 
+        <p className="text-slate-400 text-base md:text-lg max-w-xl leading-relaxed mx-auto md:mx-0">
+          I also build and run <a href="https://getstudytools.com" target="_blank" rel="noreferrer" className="text-emerald-400 hover:text-emerald-300 font-semibold">GetStudyTools</a>, a free site of 25 study tools for students.
+        </p>
+
         <p className="text-slate-500 text-sm md:text-base max-w-xl leading-relaxed mx-auto md:mx-0 border-l-2 border-emerald-500/40 pl-4">
           Featured project: a price model on 1,890 phone listings I scraped and cleaned myself, validated so no handset leaks between train and test — <span className="text-slate-300">43.4% below the baseline&apos;s error</span>, with the failure cases written up rather than hidden.
         </p>

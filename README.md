@@ -22,7 +22,7 @@ npm run cv         # rebuild the four CV PDFs from cv/*.html
 │   └── components/
 │       ├── Hero.jsx        Name, headline, current role, social links, CV buttons
 │       ├── Experience.jsx  Work history timeline (edit the `roles` list at the top)
-│       ├── Projects.jsx    Featured projects + "More Projects" (edit the lists at the top)
+│       ├── Projects.jsx    Featured projects, products & web builds, "More Projects" (edit the lists at the top)
 │       └── Contact.jsx     Closing call-to-action, CV downloads, social links
 ├── public/                 Served as-is from the site root
 │   ├── Ayoleyi_*_CV.pdf    The four downloadable CVs (generated — don't edit directly)
@@ -36,7 +36,8 @@ npm run cv         # rebuild the four CV PDFs from cv/*.html
 | I want to… | Edit |
 |---|---|
 | Add or change a job | `roles` list in `src/components/Experience.jsx` — newest first; set `current: true` on the present role |
-| Add or change a project | `projects` (big cards) or `moreProjects` (small cards) in `src/components/Projects.jsx` |
+| Add or change a project | `projects` (big analytics cards), `products` (live sites and builds) or `moreProjects` (small cards) in `src/components/Projects.jsx` |
+| Update the GetStudyTools counts (tools, questions, tests) | `products` in `Projects.jsx`, the hero in `Hero.jsx`, and the web development and comprehensive CVs |
 | Add a project image | Put it in `public/images/`, then set `mediaSrc: '/images/your-file.png'` |
 | Change headline / current role | `src/components/Hero.jsx` |
 | Change the Google / LinkedIn preview text | the three `description` tags in `index.html` |

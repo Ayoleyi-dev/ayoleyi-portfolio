@@ -2,6 +2,7 @@ import React from 'react';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell, LabelList } from 'recharts';
 
 const GH = 'https://github.com/Ayoleyi-dev';
+const MA = 'https://ayoleyi-dev.github.io/Marvelous-Ascent';
 
 const projects = [
   {
@@ -16,7 +17,7 @@ const projects = [
   {
     title: 'My Musical DNA: Cross-Platform Streaming Analytics',
     description:
-      "End-to-end analytics engineering on my own listening history: 61,568 records from Spotify's Extended Streaming History and a Google Takeout of YouTube Music. A Python ETL loads a SQLite star schema built from its DDL, with separate fact tables because YouTube logs no play duration. 43 automated checks reconcile every raw row (zero unaccounted) and block personal data from the published folder. Only aggregates go public. The analysis found seven alternating platform eras rather than one migration, and showed that featured credits add 39.3 hours to Juice WRLD's 95.9 as lead artist. I then tested a planned earbud purchase against how I actually listen.",
+      "End-to-end analytics engineering on my own listening history: 61,568 records from Spotify's Extended Streaming History and a Google Takeout of YouTube Music. A Python ETL loads a SQLite star schema built from its DDL, with separate fact tables because YouTube logs no play duration. 43 automated checks reconcile every raw row (zero unaccounted) and block personal data from the published folder. Only aggregates go public. The analysis found seven alternating platform eras rather than one migration, and showed that featured credits add 39.3 hours to Juice WRLD's 95.9 as lead artist. I then used the results to choose earbuds from a nine-entry shortlist.",
     tags: ['Python', 'SQL / SQLite', 'Data modelling', 'pandas', 'Pytest'],
     mediaType: 'image',
     mediaSrc: '/images/musical_dna_overview.png',
@@ -79,6 +80,36 @@ const projects = [
   },
 ];
 
+// Live products and client-facing builds. `github` is optional: leave it out when the repo is private.
+const products = [
+  {
+    title: 'GetStudyTools',
+    description:
+      'A free website of 25 study tools that I designed, built and run, made for students on cheap phones and slow data. It covers CGPA and admission aggregates, a timed JAMB mock, a reference checker, and 1,144 JAMB and WAEC practice questions that each explain their answer. Grading and admission rules for Nigeria, Ghana, the UK, the US and Canada link to the official page they came from, and where a university publishes no formula the site says so instead of guessing. There are no accounts, and what students type stays on their device unless they ask to look a source up. Over 230 unit tests and an automated browser run-through check it. It launched in December 2026, so I make no traffic claims yet.',
+    tags: ['Astro', 'TypeScript', 'Node test runner', 'Playwright', 'Cloudflare'],
+    mediaType: 'image',
+    mediaSrc: '/images/getstudytools_home.webp',
+    links: [
+      { label: 'Open the Live Site →', href: 'https://getstudytools.com' },
+      { label: 'Read Case Study →', href: `${MA}/work/getstudytools.html` },
+    ],
+  },
+  {
+    title: 'Suprema Livestock Platform (Working Demo)',
+    description:
+      'A working demo for Suprema Livestock & Genetics in Lagos: a customer storefront, a tablet reception kiosk and a staff dashboard that share one set of records. A FastAPI and SQLite backend computes every price and enforces the rules, such as one reservation per animal and stock that can never go negative. Without a backend, the same rules run in the browser, which is how the public demo works. Each staff role, from owner to farm worker, gets its own panels and KPIs. All animals, customers, orders and figures are sample data, and payments are simulated.',
+    tags: ['Python', 'FastAPI', 'SQLite', 'JavaScript', 'Chart.js'],
+    mediaType: 'image',
+    mediaSrc: '/images/suprema_command.webp',
+    caption: 'Suprema Command, the staff dashboard. Every figure is sample data.',
+    github: `${GH}/suprema-platform`,
+    links: [
+      { label: 'Open the Live Demo →', href: 'https://ayoleyi-dev.github.io/suprema-platform/' },
+      { label: 'Read Case Study →', href: `${MA}/work/suprema.html` },
+    ],
+  },
+];
+
 const moreProjects = [
   {
     title: 'Lagos Life Product Analytics',
@@ -91,6 +122,12 @@ const moreProjects = [
     text: 'Validates AI-extracted invoice JSON against a JSON Schema and business rules: line-item maths, totals reconciliation and duplicate IDs, with severity levels and batch quality metrics.',
     tags: ['Python', 'JSON Schema', 'Pytest'],
     href: `${GH}/AI-Document-Extraction-QA-Validator`,
+  },
+  {
+    title: 'PII Data Privacy & Quality Pipeline',
+    text: 'Validates synthetic customer records, then removes, masks or pseudonymises identifying fields before analysis. Failed checks are logged by field and rule, never with the raw personal value.',
+    tags: ['Python', 'HMAC-SHA256', 'Pytest'],
+    href: `${GH}/PII-Data-Privacy-QA-Pipeline`,
   },
   {
     title: 'COVID-19 Nigeria Power BI Dashboard',
@@ -154,6 +191,7 @@ const ProjectCard = ({ proj }) => (
         <img src={proj.mediaSrc} alt={`${proj.title} visualization`} loading="lazy" className="w-full h-full object-contain" />
       )}
       {proj.mediaType === 'valuation' && <ValuationChart />}
+      {proj.caption && <p className="px-4 py-3 text-slate-500 text-xs">{proj.caption}</p>}
     </div>
 
     {/* Content */}
@@ -168,10 +206,12 @@ const ProjectCard = ({ proj }) => (
         ))}
       </div>
       <div className="flex flex-wrap gap-x-6 gap-y-3 mt-6">
-        <a href={proj.github} target="_blank" rel="noreferrer" className="text-sm font-bold text-slate-300 hover:text-white flex items-center gap-2">
-          <GitHubIcon />
-          Source Code
-        </a>
+        {proj.github && (
+          <a href={proj.github} target="_blank" rel="noreferrer" className="text-sm font-bold text-slate-300 hover:text-white flex items-center gap-2">
+            <GitHubIcon />
+            Source Code
+          </a>
+        )}
         {proj.links?.map((l) => (
           <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className="text-sm font-bold text-emerald-400 hover:text-emerald-300 flex items-center gap-2">
             {l.label}
@@ -192,8 +232,15 @@ const Projects = () => {
         ))}
       </div>
 
+      <h3 className="text-3xl font-bold text-slate-100 border-b border-slate-800 pb-4 mt-10">Products & Web Builds</h3>
+      <div className="grid grid-cols-1 gap-16">
+        {products.map((proj) => (
+          <ProjectCard key={proj.title} proj={proj} />
+        ))}
+      </div>
+
       <h4 className="text-xl font-bold text-slate-200 mt-6">More Projects</h4>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {moreProjects.map((p) => (
           <a
             key={p.title}
