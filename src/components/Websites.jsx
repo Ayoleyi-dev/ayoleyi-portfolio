@@ -6,7 +6,7 @@ const Websites = () => (
   <section id="websites" className="on-dark bg-slate text-cloud">
     <div className="wrap py-16 sm:py-24">
       <h2 className="section-title">Websites I’ve built</h2>
-      <div className="mt-10 grid gap-x-12 gap-y-14 sm:mt-14 lg:grid-cols-2">
+      <div className="mt-10 grid gap-x-10 gap-y-14 sm:mt-14 lg:grid-cols-3">
         {websites.map((w) => (
           <article key={w.name}>
             <a href={w.links[0].href} target="_blank" rel="noreferrer" className="block" tabIndex={-1} aria-hidden="true">

@@ -23,7 +23,7 @@ npm run cv         # rebuild the four CV PDFs from cv/*.html
 │   ├── App.jsx             Section order: Hero → Work → Websites → More work → Experience → Contact
 │   └── components/
 │       ├── Hero.jsx        Portrait, headline, current role, CV button
-│       ├── Work.jsx        The three main projects
+│       ├── Work.jsx        The main projects, in the groups set by `group` in content.js
 │       ├── Charts.jsx      Their charts, with the figures in the code
 │       ├── GuessPrice.jsx  The "Guess a phone's price" game
 │       └── ...             Nav, Websites, MoreWork, Experience, Contact, Links
@@ -41,7 +41,7 @@ npm run cv         # rebuild the four CV PDFs from cv/*.html
 | I want to… | Edit |
 |---|---|
 | Add or change a job | `roles` in `src/content.js`, newest first |
-| Add or change a project | `projects` (the main three, each with a chart in `Charts.jsx`), `websites` or `moreWork` in `src/content.js` |
+| Add or change a project | `projects` (each needs a `group` and a chart in `Charts.jsx`), `websites` or `moreWork` (each needs a `group`) in `src/content.js` |
 | Update the GetStudyTools counts (tools, tests) | `websites` in `src/content.js`, and the web development and comprehensive CVs |
 | Use a new symbol or accented letter | The fonts only hold basic Latin and ₦, so anything else shows in a fallback font |
 | Add a website image | Put it in `public/images/`, then set `image` and `size` in `websites` |

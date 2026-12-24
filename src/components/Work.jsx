@@ -1,9 +1,10 @@
 import React, { Suspense, lazy, useState } from 'react';
 import { projects } from '../content';
-import { DangoteChart, JumiaChart, MusicChart } from './Charts';
+import { DangoteChart, JumiaChart, MusicChart, ShigellaChart } from './Charts';
 import Links from './Links';
 
-const charts = { jumia: JumiaChart, dangote: DangoteChart, music: MusicChart };
+const charts = { shigella: ShigellaChart, jumia: JumiaChart, dangote: DangoteChart, music: MusicChart };
+const groups = [...new Set(projects.map((p) => p.group))];
 const GuessPrice = lazy(() => import('./GuessPrice'));
 
 const Project = ({ p }) => {
@@ -42,10 +43,14 @@ const Project = ({ p }) => {
 
 const Work = () => (
   <section id="work" className="wrap py-16 sm:py-24">
-    <h2 className="section-title">Data work</h2>
-    <div className="mt-10 flex flex-col gap-20 sm:mt-14 sm:gap-28">
-      {projects.map((p) => <Project key={p.id} p={p} />)}
-    </div>
+    {groups.map((g, i) => (
+      <div key={g} className={i ? 'mt-20 sm:mt-28' : ''}>
+        <h2 className="section-title">{g}</h2>
+        <div className="mt-10 flex flex-col gap-20 sm:mt-14 sm:gap-28">
+          {projects.filter((p) => p.group === g).map((p) => <Project key={p.id} p={p} />)}
+        </div>
+      </div>
+    ))}
   </section>
 );
 

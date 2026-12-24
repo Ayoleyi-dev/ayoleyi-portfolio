@@ -19,10 +19,27 @@ export const cvs = [
   { label: 'Everything on one page', href: '/Ayoleyi_Comprehensive_CV.pdf' },
 ];
 
-// The three main projects. `chart` picks a chart in components/Charts.jsx.
+// The main projects, grouped by `group`. `chart` picks a chart in components/Charts.jsx.
 export const projects = [
   {
+    id: 'shigella',
+    group: 'Bioinformatics',
+    chart: 'shigella',
+    finding: '88 plant compounds, screened by computer. Sanguinarine scored tighter than the antibiotic.',
+    name: 'Shigella ipaH virtual screening, built with ESMFold, AutoDock Vina and RDKit',
+    summary:
+      'I modelled the ipaH invasion protein with ESMFold, then docked 88 West African and global plant compounds into one pocket. Sanguinarine scored \u22128.3 kcal/mol, against \u22126.6 for the ciprofloxacin control.',
+    limit: 'These are predicted scores on a predicted structure, not lab results.',
+    checked:
+      'BLASTn identified the gene with an E-value of 0, and the ESMFold structure averaged 89.95 out of 100 for confidence. Ciprofloxacin was docked first to find the pocket, then every compound was energy-minimised and docked into the same 25 \u00c5 box. Sanguinarine and coptisine broke none of Lipinski\u2019s rules. Heavier compounds scored better across the library (r = \u22120.49), so part of the gap is bulk rather than fit, and the next step would be a lab assay.',
+    links: [
+      { label: 'Manuscript', href: `${GH}/Ai-Homology-Modeling/blob/main/DOCS/Manuscript%20-%20Homology%20Modeling%20and%20Molecular%20Docking%20Analysis%20of%20the%20Shigella%20dysenteriae%20ipaH%20Protein.%20Ayoleyi.docx` },
+      { label: 'Code', href: `${GH}/Ai-Homology-Modeling` },
+    ],
+  },
+  {
     id: 'jumia',
+    group: 'Data work',
     chart: 'jumia',
     finding: 'Predicting phone prices with 43% less error',
     name: 'Jumia phone price model, built with Python and scikit-learn',
@@ -35,6 +52,7 @@ export const projects = [
   },
   {
     id: 'dangote',
+    group: 'Data work',
     chart: 'dangote',
     finding: 'Two ways to value Dangote Cement, with answers 3.8 times apart',
     name: 'Equity research, built with Python, with DAX measures for Power BI',
@@ -50,11 +68,12 @@ export const projects = [
   },
   {
     id: 'music',
+    group: 'Data work',
     chart: 'music',
     finding: 'I didn’t switch music apps once. The lead changed hands six times.',
     name: 'My Musical DNA, built with Python, SQL and SQLite',
     summary:
-      'I modelled 61,568 records of my own listening on Spotify and YouTube Music. Month by month, they show seven alternating spells instead of one clean move.',
+      'I modelled 61,568 records of my own listening on Spotify and YouTube Music. Month by month, they show seven alternating spells instead of one clean move. I ran it to settle a purchase, and the mix pointed to Anker’s Soundcore Liberty 4 Pro at ₦143,000 over the cheaper Liberty 5.',
     limit: 'YouTube doesn’t log play time, so the two apps are never added together.',
     checked:
       '43 automated checks account for every raw row and stop personal data from reaching the published folder. Each app has its own fact table in a SQLite star schema, because one records time and the other doesn’t. Only totals are public.',
@@ -93,10 +112,25 @@ export const websites = [
       { label: 'Read the case study', href: `${MA}/work/sonofiam.html` },
     ],
   },
+  {
+    name: 'Suprema livestock platform',
+    image: '/images/suprema_command.webp',
+    size: [1280, 720],
+    alt: 'The Suprema staff dashboard, showing animals on site, revenue and live orders',
+    summary:
+      'Working prototype of a storefront, reception kiosk and staff dashboard built with FastAPI, SQLite and JavaScript. Sample data and simulated payments.',
+    more: 'One service sets every price and booking rule on the server, so the storefront, the kiosk and the dashboard can never disagree about what something costs. 26 automated tests cover the API.',
+    links: [
+      { label: 'Demo', href: 'https://ayoleyi-dev.github.io/suprema-platform/' },
+      { label: 'Case study', href: `${MA}/work/suprema.html` },
+      { label: 'Code', href: `${GH}/suprema-platform` },
+    ],
+  },
 ];
 
 export const moreWork = [
   {
+    group: 'Health & data pipelines',
     name: 'Public health data warehouse',
     text: 'A SQL Server star schema and Power BI dashboard on a synthetic hospital dataset, so no patient data is exposed.',
     tools: 'SQL Server, Power BI',
@@ -107,6 +141,28 @@ export const moreWork = [
     ],
   },
   {
+    group: 'Health & data pipelines',
+    name: 'COVID-19 Nigeria dashboard',
+    text: 'Fixed mixed date formats and misplaced locations, then built a map and trend dashboard.',
+    tools: 'Power BI, Power Query, Excel',
+    links: [{ label: 'Code', href: `${GH}/COVID-19-Nigeria-PowerBI-Dashboard` }],
+  },
+  {
+    group: 'Health & data pipelines',
+    name: 'PII privacy and quality pipeline',
+    text: 'Checks synthetic customer records, then removes or masks personal details before analysis.',
+    tools: 'Python, Pytest',
+    links: [{ label: 'Code', href: `${GH}/PII-Data-Privacy-QA-Pipeline` }],
+  },
+  {
+    group: 'Health & data pipelines',
+    name: 'AI document extraction checker',
+    text: 'Checks AI-extracted invoices for wrong totals, bad line items and duplicate IDs.',
+    tools: 'Python, JSON Schema',
+    links: [{ label: 'Code', href: `${GH}/AI-Document-Extraction-QA-Validator` }],
+  },
+  {
+    group: 'Product & game analytics',
     name: 'Hytale player and server analytics',
     text: 'Retention and usage analysis on synthetic players, kept apart from real readings taken by a collector I wrote for my own server.',
     tools: 'Python, SQLite, Streamlit, Java',
@@ -116,47 +172,11 @@ export const moreWork = [
     ],
   },
   {
-    name: 'Suprema livestock platform',
-    text: 'A working demo of a storefront, reception kiosk and staff dashboard. All data is sample data and payments are simulated.',
-    tools: 'FastAPI, SQLite, JavaScript',
-    links: [
-      { label: 'Demo', href: 'https://ayoleyi-dev.github.io/suprema-platform/' },
-      { label: 'Case study', href: `${MA}/work/suprema.html` },
-      { label: 'Code', href: `${GH}/suprema-platform` },
-    ],
-  },
-  {
-    name: 'Drug screening against Shigella',
-    text: 'Screened 88 plant compounds by computer. Sanguinarine scored −8.3 kcal/mol, against −6.6 for ciprofloxacin. These are predictions, not lab results.',
-    tools: 'ESMFold, AutoDock Vina, RDKit',
-    links: [
-      { label: 'Manuscript', href: `${GH}/Ai-Homology-Modeling/blob/main/DOCS/Manuscript%20-%20Homology%20Modeling%20and%20Molecular%20Docking%20Analysis%20of%20the%20Shigella%20dysenteriae%20ipaH%20Protein.%20Ayoleyi.docx` },
-      { label: 'Code', href: `${GH}/Ai-Homology-Modeling` },
-    ],
-  },
-  {
+    group: 'Product & game analytics',
     name: 'Lagos Life product analytics',
     text: 'Coded public feedback, plus a retention method shown on a fully synthetic player simulation.',
     tools: 'Python, SQLite, Streamlit',
     links: [{ label: 'Code', href: `${GH}/Lagos-life-analytics-review-` }],
-  },
-  {
-    name: 'AI document extraction checker',
-    text: 'Checks AI-extracted invoices for wrong totals, bad line items and duplicate IDs.',
-    tools: 'Python, JSON Schema',
-    links: [{ label: 'Code', href: `${GH}/AI-Document-Extraction-QA-Validator` }],
-  },
-  {
-    name: 'PII privacy and quality pipeline',
-    text: 'Checks synthetic customer records, then removes or masks personal details before analysis.',
-    tools: 'Python, Pytest',
-    links: [{ label: 'Code', href: `${GH}/PII-Data-Privacy-QA-Pipeline` }],
-  },
-  {
-    name: 'COVID-19 Nigeria dashboard',
-    text: 'Fixed mixed date formats and misplaced locations, then built a map and trend dashboard.',
-    tools: 'Power BI, Power Query, Excel',
-    links: [{ label: 'Code', href: `${GH}/COVID-19-Nigeria-PowerBI-Dashboard` }],
   },
 ];
 

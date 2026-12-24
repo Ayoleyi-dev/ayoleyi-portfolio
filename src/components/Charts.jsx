@@ -92,3 +92,34 @@ export const MusicChart = () => (
     </div>
   </Figure>
 );
+
+// Predicted AutoDock Vina scores in kcal/mol, from the pose files in the Ai-Homology-Modeling repo.
+const docking = [
+  { label: 'Sanguinarine', value: -8.3, main: true },
+  { label: 'Coptisine', value: -8.0 },
+  { label: 'Ciprofloxacin', note: 'antibiotic control', value: -6.6 },
+  { label: 'Ajoene', value: -4.0 },
+  { label: 'Allicin', value: -3.6 },
+];
+
+export const ShigellaChart = () => (
+  <Figure
+    title="Predicted binding score, kcal/mol"
+    note="Five of the 88 compounds docked. These are AutoDock Vina predictions against an ESMFold model of the protein: more negative means a stronger predicted fit, not activity measured in a lab."
+  >
+    <ul className="flex flex-col gap-5">
+      {docking.map((r) => (
+        <li key={r.label}>
+          <div className="flex items-baseline justify-between gap-4">
+            <span className={r.main ? 'font-semibold' : 'text-soft'}>
+              {r.label}
+              {r.note && <span className="font-normal text-soft">, {r.note}</span>}
+            </span>
+            <span className={`font-display text-xl sm:text-2xl ${r.main ? 'text-brass-text' : ''}`}>&#8722;{Math.abs(r.value).toFixed(1)}</span>
+          </div>
+          <div className={`mt-1.5 h-5 ${r.main ? 'bg-brass' : 'bg-haze'}`} style={{ width: `${(Math.abs(r.value) / 9) * 100}%` }} />
+        </li>
+      ))}
+    </ul>
+  </Figure>
+);
