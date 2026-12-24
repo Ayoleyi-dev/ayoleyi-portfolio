@@ -1,9 +1,9 @@
 import React, { Suspense, lazy, useState } from 'react';
 import { projects } from '../content';
-import { DangoteChart, JumiaChart, MusicChart, ShigellaChart } from './Charts';
+import { BromateChart, DangoteChart, JumiaChart, MusicChart, ShigellaChart } from './Charts';
 import Links from './Links';
 
-const charts = { shigella: ShigellaChart, jumia: JumiaChart, dangote: DangoteChart, music: MusicChart };
+const charts = { shigella: ShigellaChart, bromate: BromateChart, jumia: JumiaChart, dangote: DangoteChart, music: MusicChart };
 const groups = [...new Set(projects.map((p) => p.group))];
 const GuessPrice = lazy(() => import('./GuessPrice'));
 

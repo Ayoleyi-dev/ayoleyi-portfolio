@@ -38,6 +38,22 @@ export const projects = [
     ],
   },
   {
+    id: 'bromate',
+    group: 'Bioinformatics',
+    chart: 'bromate',
+    finding: 'Banned in 2003, bromate is still in 62% of loaves. The noodles’ real problem is sodium, not cancer.',
+    name: 'Dietary exposure assessment of Nigerian bread and instant noodles, built with Python and pandas',
+    summary:
+      'I extracted 100 per-sample bromate measurements from a published table, then put bromate, acrylamide and sodium on their proper assessment frameworks. Bromate gives a margin of exposure of 11 to 267 against a concern threshold of 10,000. One ₦400 noodle pack carries 94% of the WHO daily sodium limit.',
+    limit: 'The bread intake term is an upper bound, not an estimate, and the bromate reference dose is provisional.',
+    checked:
+      'The margin-of-exposure and percentage-of-target results are reported side by side and never combined, because they rest on different assumptions. My extraction of the source table reproduces exactly the 15 samples above 10 µg/g that the paper’s own discussion reports. Eleven limitations were registered before the results were finalised, each named against the claim it threatens; four were later closed by obtaining primary data, including photographing a Nigerian pack after foreign retailer listings disagreed with each other. The pack declares salt rather than sodium, so sodium is derived at ×0.3934 and checked back against the label’s own printed daily value. Two discrepancies in the source table have been raised with its authors; a sensitivity analysis shows neither affects the result.',
+    links: [
+      { label: 'Read the case study', href: '/work/bromate-bread-noodles.html' },
+      { label: 'View the code', href: `${GH}/bromate-acrylamide-exposure-study` },
+    ],
+  },
+  {
     id: 'jumia',
     group: 'Data work',
     chart: 'jumia',

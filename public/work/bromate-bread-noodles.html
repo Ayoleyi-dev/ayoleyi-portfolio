@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What's actually in Nigerian bread and instant noodles — Ayoleyi Gbenga-Ayodeji</title>
+<meta name="description" content="A dietary exposure assessment of two Nigerian staples. Potassium bromate, banned since 2003, was still measurable in 62% of sampled loaves. One 120 g instant-noodle pack carries 94% of the WHO daily sodium limit.">
+<meta property="og:title" content="What's actually in Nigerian bread and instant noodles">
+<meta property="og:description" content="Testing widely circulated claims about two staples against measured data and published toxicological reference points.">
+<meta property="og:type" content="article">
+<link rel="icon" href="/favicon.svg">
+
+<style>
+@font-face { font-family: Ysabeau; src: url(/fonts/ysabeau.woff2) format("woff2"); font-weight: 300 600; font-display: swap; }
+@font-face { font-family: Ysabeau; src: url(/fonts/ysabeau-naira.woff2) format("woff2"); font-weight: 300 600; font-display: swap; unicode-range: U+20A6; }
+@font-face { font-family: Hanken; src: url(/fonts/hanken.woff2) format("woff2"); font-weight: 400 650; font-display: swap; }
+@font-face { font-family: Hanken; src: url(/fonts/ysabeau-naira.woff2) format("woff2"); font-weight: 400 650; font-display: swap; unicode-range: U+20A6; size-adjust: 106%; }
+
+:root {
+  --font-display: Ysabeau, "Gill Sans", Candara, sans-serif;
+  --font-sans: Hanken, "Segoe UI", system-ui, sans-serif;
+  --night: #1d262f; --slate: #2b3843; --slate-lift: #394854;
+  --powder: #bccad8; --mist: #e2e6e9; --cloud: #edf0f2;
+  --ink: #1d262f; --soft: #4a5865; --rule: #c3ccd3; --haze: #a3b0bb;
+  --brass: #a0682c; --brass-text: #7f4f1b; --gold: #d3a86c;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--mist); color: var(--ink);
+  font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.6;
+  font-variant-numeric: lining-nums;
+}
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; text-wrap: balance; letter-spacing: -0.01em; margin: 0; }
+p { text-wrap: pretty; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; }
+.on-dark :focus-visible { outline-color: var(--gold); }
+
+.wrap { width: 100%; max-width: 74rem; margin-inline: auto; padding-inline: 1.25rem; }
+.prose { max-width: 44rem; }
+.link {
+  display: inline-block; padding-block: 0.6rem; font-weight: 600;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em;
+}
+.link:hover { text-decoration-thickness: 2px; }
+
+/* Masthead */
+.top { background: var(--night); color: var(--cloud); }
+.top .wrap { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; padding-block: 0.6rem; }
+.top a { font-weight: 600; text-decoration: underline; text-underline-offset: 0.3em; }
+
+.hero { background: linear-gradient(180deg, #1f2831 0%, #2a3640 45%, #2e3a43 100%); color: var(--cloud); }
+.hero .wrap { padding-block: 4rem 4.5rem; }
+.hero h1 { font-size: clamp(2.3rem, 5.4vw, 3.8rem); line-height: 1.06; max-width: 20ch; }
+.hero .standfirst { margin-top: 1.4rem; max-width: 46rem; font-size: 1.2rem; color: var(--powder); }
+.hero .meta { margin-top: 2rem; font-size: 0.95rem; color: var(--haze); }
+
+section { padding-block: 3.5rem; }
+section + section { border-top: 1px solid var(--rule); }
+.section-title { font-size: clamp(1.9rem, 4vw, 2.75rem); line-height: 1.1; }
+.kicker { font-size: 0.88rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--soft); font-weight: 650; }
+
+/* Findings */
+.findings { display: grid; gap: 1.25rem; margin-top: 2rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.finding { background: var(--cloud); padding: 1.6rem; border-top: 3px solid var(--brass); }
+.finding .num { font-family: var(--font-display); font-size: clamp(2.2rem, 4.5vw, 3rem); line-height: 1; color: var(--brass-text); }
+.finding .num small { font-size: 0.42em; color: var(--soft); margin-left: 0.25rem; letter-spacing: 0; }
+.finding p { margin: 0.7rem 0 0; font-size: 1rem; }
+
+/* Figures */
+figure { margin: 2.5rem 0 0; background: var(--cloud); padding: 1.25rem; }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { margin-top: 1rem; font-size: 0.95rem; color: var(--soft); }
+
+/* Tables */
+.tablewrap { overflow-x: auto; margin-top: 2rem; }
+table { border-collapse: collapse; width: 100%; min-width: 34rem; font-size: 1rem; }
+th, td { text-align: left; padding: 0.85rem 1rem 0.85rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-weight: 650; color: var(--soft); font-size: 0.9rem; letter-spacing: 0.04em; text-transform: uppercase; }
+td.verdict { font-weight: 650; white-space: nowrap; }
+.no { color: var(--brass-text); }
+.yes { color: var(--night); }
+
+.note { background: var(--cloud); border-left: 3px solid var(--brass); padding: 1.1rem 1.3rem; margin-top: 2rem; }
+.note p { margin: 0; }
+.note p + p { margin-top: 0.7rem; }
+
+ul.plain { padding-left: 1.1rem; }
+ul.plain li { margin-top: 0.6rem; }
+
+.limits { background: var(--slate); color: var(--cloud); }
+.limits a { color: var(--gold); }
+.limits .section-title { color: #fff; }
+.limits .kicker { color: var(--powder); }
+.limits td, .limits th { border-bottom-color: var(--slate-lift); }
+.limits th { color: var(--powder); }
+
+.thanks p { max-width: 44rem; }
+.thanks p + p { margin-top: 1.1rem; }
+
+footer { background: var(--night); color: var(--powder); }
+footer .wrap { padding-block: 2.5rem; }
+footer a { color: var(--gold); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="top on-dark">
+  <div class="wrap">
+    <a href="/">&larr; Ayoleyi Gbenga-Ayodeji</a>
+    <a href="https://github.com/Ayoleyi-dev/bromate-acrylamide-exposure-study">Code and data on GitHub</a>
+  </div>
+</div>
+
+<header class="hero on-dark">
+  <div class="wrap">
+    <p class="kicker" style="color:var(--gold)">Exposure assessment</p>
+    <h1 style="margin-top:1rem">What's actually in Nigerian bread and instant noodles?</h1>
+    <p class="standfirst">
+      Two staples, tested against measured data and published toxicological reference
+      points. The hazards people worry about are mostly not the ones that show up in
+      the numbers — and the ones that do show up go largely unremarked.
+    </p>
+    <p class="meta">
+      Ayoleyi Gbenga-Ayodeji &middot; Department of Biochemistry, University of Lagos
+      &middot; December 2026
+    </p>
+  </div>
+</header>
+
+<main>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">What the numbers show</p>
+    <h2 class="section-title" style="margin-top:0.6rem">Four findings</h2>
+
+    <div class="findings">
+      <div class="finding">
+        <div class="num">62<small>%</small></div>
+        <p>of sampled Benin City loaves still contained measurable potassium bromate — an additive NAFDAC banned in 2003. In a Helsinki comparison set, 16%.</p>
+      </div>
+      <div class="finding">
+        <div class="num">11<small>–267</small></div>
+        <p>margin of exposure for bromate, against a concern threshold of 10,000. It is the worst exposure in either food by one to two orders of magnitude.</p>
+      </div>
+      <div class="finding">
+        <div class="num">94<small>%</small></div>
+        <p>of an adult's entire daily sodium limit in one ₦400, 120&nbsp;g noodle pack. This, not cancer, is the measurable problem with instant noodles.</p>
+      </div>
+      <div class="finding">
+        <div class="num">11<small>%</small></div>
+        <p>iron and zinc per pack. The noodles are genuinely fortified — 124% riboflavin, 46% vitamin A — but miss the two deficiencies with the heaviest burden in Nigeria.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">Bread</p>
+    <h2 class="section-title" style="margin-top:0.6rem">A banned additive, still in most loaves</h2>
+    <div class="prose">
+      <p style="margin-top:1.4rem">
+        Potassium bromate is a dough conditioner. It strengthens gluten and lifts loaf
+        volume, and it is a genotoxic carcinogen — IARC Group 2B, causing renal, thyroid
+        and mesothelial tumours in rats. Nigeria banned it in 2003; the UK did so in 1990
+        and the EU in 1992.
+      </p>
+      <p>
+        The largest published sample set measured 50 loaves in Benin City against 50 in
+        Helsinki. Bromate was detectable in 62% of the Nigerian loaves and 16% of the
+        Finnish ones. The worst Finnish loaf held 5.3&nbsp;µg/g. Four Nigerian loaves
+        exceeded 100&nbsp;µg/g and one exceeded the analytical calibration range entirely,
+        at over 1000&nbsp;µg/g.
+      </p>
+    </div>
+
+    <figure>
+      <img src="/images/bromate/fig1_bromate_distribution.png"
+           alt="Dot plot on a logarithmic scale. Nigerian loaves spread from about 1 to over 1000 micrograms per gram, with 31 of 50 detected. Finnish loaves cluster between 1 and 5.3, with 8 of 50 detected.">
+      <figcaption>
+        Each dot is one loaf. Samples below the 0.77&nbsp;µg/g detection limit are counted
+        rather than plotted, since a non-detection is not a measurement of zero.
+        Data: Osemwowa &amp; Pohjanvirta (2023), Table 1.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">Method</p>
+    <h2 class="section-title" style="margin-top:0.6rem">The endpoint picks the framework</h2>
+    <div class="prose">
+      <p style="margin-top:1.4rem">
+        There is no single scale for "how bad is this food." The assessment method
+        follows the toxicology of each substance, and the results are not
+        interchangeable.
+      </p>
+      <p>
+        For a <strong>genotoxic carcinogen</strong> no dose is assumed safe, so no
+        acceptable daily intake can be set. Instead you divide a benchmark dose by the
+        estimated intake to get a <strong>margin of exposure</strong>; below 10,000 is a
+        public-health concern. For a <strong>nutrient with an intake target</strong>, such
+        as sodium, you simply report the percentage of that target.
+      </p>
+      <p>
+        Exposure throughout is
+        <em>concentration × intake ÷ body weight</em>, modelled for a 60&nbsp;kg adult.
+      </p>
+    </div>
+
+    <figure>
+      <img src="/images/bromate/fig2_margin_of_exposure.png"
+           alt="Horizontal bar chart on a logarithmic scale. Bromate at mean concentration has a margin of exposure of 11, bromate at median 156, acrylamide from one noodle pack 1,063, and acrylamide from a day's bread 1,785. All fall far below the 10,000 concern threshold.">
+      <figcaption>
+        Lower is worse. Every exposure modelled falls in the concern band, but bromate
+        sits one to two orders of magnitude below the rest. The bromate reference dose is
+        provisional — the ordering is robust, the absolute values are not.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">Instant noodles</p>
+    <h2 class="section-title" style="margin-top:0.6rem">Not a cancer story. A sodium story.</h2>
+    <div class="prose">
+      <p style="margin-top:1.4rem">
+        Bromate does not apply to instant noodles at all. It is a dough conditioner that
+        needs a leavened, proved dough to act on; a noodle block is sheeted, steamed and
+        flash-fried. On acrylamide — which does form in both foods, by the same
+        Maillard chemistry — one 120&nbsp;g pack returns a margin of exposure of 1,063,
+        squarely in the same band as a day's ordinary bread.
+      </p>
+      <p>
+        The measurable problem is sodium, and it is substantial.
+      </p>
+    </div>
+
+    <div class="note">
+      <p><strong>A trap worth naming.</strong> The pack declares <em>salt</em>, not
+      sodium: 4&nbsp;g per 100&nbsp;g. Sodium is 39.34% of salt by mass, so the correct
+      figure is 1,574&nbsp;mg of sodium per 100&nbsp;g. Reading the printed number as
+      sodium overstates it 2.5&times;.</p>
+      <p>The derivation reproduces the label's own printed 70% daily value against a
+      2,300&nbsp;mg reference, which serves as an internal consistency check. Note also
+      that the label's reference is 2,300&nbsp;mg while the WHO target is 2,000&nbsp;mg,
+      so quoting the printed percentage against WHO would understate it.</p>
+    </div>
+
+    <figure>
+      <img src="/images/bromate/fig3_indomie_vs_limits.png"
+           alt="Meter chart. Sodium from one pack reaches 94% of the WHO daily limit; two packs reach 189% and exceed it. Saturated fat reaches 38% for one pack and 76% for two.">
+      <figcaption>
+        Indomie Chicken Flavour Super Pack, 120&nbsp;g, ₦400. Sodium derived from the
+        printed salt figure. Limits: WHO 2,000&nbsp;mg sodium per day; saturated fat under
+        10% of a 2,000&nbsp;kcal diet.
+      </figcaption>
+    </figure>
+
+    <div class="prose">
+      <p style="margin-top:2.5rem">
+        The same pack is also genuinely fortified, which complicates the common claim that
+        instant noodles carry no nutritional value. It supplies 12&nbsp;g of protein and
+        well over a third of the daily value for several B vitamins and vitamin A. But the
+        fortification profile has a gap exactly where Nigeria's deficiency burden is
+        heaviest.
+      </p>
+    </div>
+
+    <figure>
+      <img src="/images/bromate/fig4_fortification.png"
+           alt="Horizontal bar chart of micronutrients per 120 g pack as a percentage of daily value. Riboflavin 124%, niacin 62%, thiamin 61%, vitamin B6 47%, vitamin A 46%, folic acid 38%, vitamin B12 34%, pantothenate 18%, iron 11%, zinc 11%, calcium 2%. Iron and zinc are highlighted.">
+      <figcaption>
+        Per 120&nbsp;g pack, from the printed label. Iron and zinc — the micronutrient
+        deficiencies most prevalent in Nigeria — are the weakest entries in the profile.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">Claims</p>
+    <h2 class="section-title" style="margin-top:0.6rem">What holds up and what doesn't</h2>
+    <p class="prose" style="margin-top:1.4rem">
+      These claims circulate widely in public conversation about both foods. Each was
+      tested against measured data rather than argued about.
+    </p>
+
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Common claim</th><th scope="col">Verdict</th><th scope="col">On what basis</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bread and instant noodles are made from GMO wheat</td>
+            <td class="verdict no">Not supported</td>
+            <td>No GM wheat is in commercial cultivation in any of Nigeria's wheat suppliers. Nigeria approved HB4 wheat <em>import</em> for milling in 2022, not planting; that permit ran to July 2025.</td>
+          </tr>
+          <tr>
+            <td>GMOs are shortening people's lifespan</td>
+            <td class="verdict no">Not supported</td>
+            <td>The National Academies' review of the research base found no persuasive evidence of adverse health effects. Global life expectancy rose from 64.6 years in 1990 to 73.8 in 2023.</td>
+          </tr>
+          <tr>
+            <td>Instant noodles cause cancer</td>
+            <td class="verdict no">Not supported</td>
+            <td>The 2023 ethylene oxide recalls concerned a variant not registered for sale in Nigeria. NAFDAC then tested 114 samples of Nigerian-produced noodles by GC-MS and found none. Acrylamide exposure matches a day's bread.</td>
+          </tr>
+          <tr>
+            <td>Instant noodles contain a petroleum-derived preservative</td>
+            <td class="verdict no">Not supported</td>
+            <td>This pack declares no antioxidant of any kind — no TBHQ, BHA or BHT. An added antioxidant would require declaration.</td>
+          </tr>
+          <tr>
+            <td>Instant noodles have no nutritional value</td>
+            <td class="verdict no">Not supported</td>
+            <td>12&nbsp;g protein per pack, plus 124% riboflavin, 62% niacin, 61% thiamin and 46% vitamin A of daily value.</td>
+          </tr>
+          <tr>
+            <td>Instant noodles are bad for you</td>
+            <td class="verdict yes">Supported</td>
+            <td>But through sodium, not carcinogens: 94% of the WHO daily limit in a single pack.</td>
+          </tr>
+          <tr>
+            <td>The 2003 ban solved the bromate problem in bread</td>
+            <td class="verdict no">Not supported</td>
+            <td>62% of sampled loaves still contained measurable bromate two decades later.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="prose" style="margin-top:2rem">
+      The pattern is consistent: the <em>mechanisms</em> named in public debate are
+      generally wrong, while the underlying intuition that both foods carry a problem is
+      generally right. The problems are simply different ones — an illegal additive in
+      the bread, and sodium in the noodles.
+    </p>
+  </div>
+</section>
+
+<section class="limits on-dark">
+  <div class="wrap">
+    <p class="kicker">Honesty</p>
+    <h2 class="section-title" style="margin-top:0.6rem">What this does not establish</h2>
+    <div class="prose">
+      <p style="margin-top:1.4rem">
+        Eleven limitations were registered before the results were finalised, each named
+        against the specific claim it threatens. A limitation chosen after seeing your
+        results is indistinguishable from one chosen to flatter them. Four have since been
+        closed by obtaining primary data; the rest stand.
+      </p>
+      <ul class="plain">
+        <li><strong>Bread intake is a bound, not an estimate.</strong> No published Nigerian per-capita bread figure exists. Wheat-based bounds of 40–68.5&nbsp;g/day are used as an upper bound, so every absolute bromate dose inherits that.</li>
+        <li><strong>The bromate reference dose is provisional.</strong> It is derived from rat renal-tumour data rather than taken from a canonical food-regulatory value. The ordering of results survives either reference point; the absolute margins do not.</li>
+        <li><strong>The bread findings are for Benin City</strong>, n&nbsp;=&nbsp;50, one collection period. They are not a national statement.</li>
+        <li><strong>Acrylamide concentrations are transferred from non-Nigerian measurements.</strong> No Nigerian survey data was available.</li>
+        <li><strong>The analytical method is non-specific and biased near the detection limit</strong> — the source paper's own recovery test runs 214% at low concentrations. Independent ICP-MS bromine data corroborates the Nigerian excess, on eight samples.</li>
+      </ul>
+      <p style="margin-top:1.6rem">
+        Two discrepancies in the source table — missing per-sample grain assignments, and
+        a stain-versus-detection mismatch count that does not reconcile — have been raised
+        with the original authors. Neither affects the exposure result; a sensitivity
+        analysis showing that is in the repository.
+      </p>
+      <p>
+        <a class="link" href="https://github.com/Ayoleyi-dev/bromate-acrylamide-exposure-study/blob/main/LIMITATIONS.md">Read all eleven limitations</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="thanks">
+  <div class="wrap">
+    <p class="kicker">Acknowledgements</p>
+    <h2 class="section-title" style="margin-top:0.6rem">With thanks</h2>
+    <div style="margin-top:1.4rem">
+      <p>
+        To <strong>Emmanuel Amos</strong>, for his contributions to this work and for
+        supplying the photographs of the Indomie pack and carton that the entire
+        instant-noodle analysis rests on. Without that primary data this half of the study
+        would still be running on foreign retailer listings that disagreed with each other.
+      </p>
+      <p>
+        To <strong>Treasure</strong>, for raising the question that started all of this.
+        The idea for the project came out of a conversation with her about what is actually
+        in the food we eat every day — and as it turns out, her instinct that both of these
+        staples were worth worrying about was right, even where the reasoning went
+        elsewhere.
+      </p>
+      <p>
+        To <strong>Etinosa Usiosefe Osemwowa</strong> and <strong>Professor Raimo
+        Pohjanvirta</strong> of the University of Helsinki, whose 2023 study is published
+        open access under CC&nbsp;BY&nbsp;4.0 and provided the per-sample bread data. Work
+        like this is only possible because they published their full table rather than a
+        summary.
+      </p>
+      <p>
+        To the staff of the <strong>Department of Biochemistry, University of Lagos</strong>,
+        and to everyone who read a draft, argued with a number, or asked the awkward
+        question that sent me back to the data. Any errors that remain are mine.
+      </p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap on-dark">
+    <p style="margin:0">
+      <a class="link" href="/">&larr; Back to the portfolio</a>
+      &nbsp;&nbsp;
+      <a class="link" href="https://github.com/Ayoleyi-dev/bromate-acrylamide-exposure-study">Code, data and limitations on GitHub</a>
+    </p>
+    <p style="margin:1rem 0 0; font-size:0.92rem">
+      Bread sample data © Osemwowa &amp; Pohjanvirta (2023),
+      <em>Journal of Food and Nutrition Research</em> 11(2):109–114,
+      <a href="https://doi.org/10.12691/jfnr-11-2-1">doi:10.12691/jfnr-11-2-1</a>,
+      reused under CC&nbsp;BY&nbsp;4.0. Analysis, figures and text are original work.
+      This is an independent student case study, not dietary or medical advice.
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>

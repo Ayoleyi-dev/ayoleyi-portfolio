@@ -32,7 +32,8 @@ npm run cv         # rebuild the four CV PDFs from cv/*.html
 │   ├── data/phones.json    The 20 phones in the game, from the Jumia model's out-of-fold predictions
 │   ├── fonts/              Ysabeau and Hanken Grotesk, cut down to the characters used
 │   ├── images/             Project images and profile photo
-│   └── videos/             Project demo videos
+│   ├── videos/             Project demo videos
+│   └── work/               Long-form case studies as standalone HTML (not part of the React app)
 └── cv/                     Editable CV sources (see cv/README.md)
 ```
 
@@ -45,6 +46,7 @@ npm run cv         # rebuild the four CV PDFs from cv/*.html
 | Update the GetStudyTools counts (tools, tests) | `websites` in `src/content.js`, and the web development and comprehensive CVs |
 | Use a new symbol or accented letter | The fonts only hold basic Latin and ₦, so anything else shows in a fallback font |
 | Add a website image | Put it in `public/images/`, then set `image` and `size` in `websites` |
+| Add a long-form case study | A standalone HTML file in `public/work/`. It is served as-is at `/work/<name>.html`, outside the React build, so it inlines its own copy of the design tokens from `src/index.css` — if you change a colour or font there, update the case studies too. Link it from the project's `links` in `content.js`. |
 | Change headline / current role | `src/components/Hero.jsx` |
 | Change the Google / LinkedIn preview text | the three `description` tags in `index.html` |
 | Update a CV | `cv/*.html`, then `npm run cv` |

@@ -102,6 +102,35 @@ const docking = [
   { label: 'Allicin', value: -3.6 },
 ];
 
+// Share of loaves with measurable bromate, from Table 1 of Osemwowa & Pohjanvirta (2023).
+// 50 loaves per city; the detection limit is 0.77 µg/g.
+const bromate = [
+  { label: 'Benin City, Nigeria', note: 'worst loaf over 1000 µg/g', value: 62, main: true },
+  { label: 'Helsinki, Finland', note: 'worst loaf 5.3 µg/g', value: 16 },
+];
+
+export const BromateChart = () => (
+  <Figure
+    title="Loaves containing a banned additive"
+    note="50 loaves per city, each tested twice. Potassium bromate has been banned in Nigeria since 2003 and in the EU since 1992."
+  >
+    <ul className="flex flex-col gap-5">
+      {bromate.map((r) => (
+        <li key={r.label}>
+          <div className="flex items-baseline justify-between gap-4">
+            <span className={r.main ? 'font-semibold' : 'text-soft'}>
+              {r.label}
+              {r.note && <span className="font-normal text-soft">, {r.note}</span>}
+            </span>
+            <span className={`font-display text-xl whitespace-nowrap sm:text-2xl ${r.main ? 'text-brass-text' : ''}`}>{r.value}%</span>
+          </div>
+          <div className={`mt-1.5 h-5 ${r.main ? 'bg-brass' : 'bg-haze'}`} style={{ width: `${r.value}%` }} />
+        </li>
+      ))}
+    </ul>
+  </Figure>
+);
+
 export const ShigellaChart = () => (
   <Figure
     title="Predicted binding score, kcal/mol"
