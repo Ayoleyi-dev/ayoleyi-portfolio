@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What's actually wrong with Nigerian bread and Indomie? — Mr. Ayoleyi Gbenga-Ayodeji Marvelous</title>
+<title>What's actually wrong with Nigerian bread and Indomie? | Ayoleyi Gbenga-Ayodeji</title>
 <meta name="description" content="Everyone warns about GMO bread and cancer-causing Indomie. I checked the lab data instead. The real problems are completely different: a banned chemical in 62% of sampled Benin City loaves, and nearly a full day's salt in one pack of noodles.">
 <meta property="og:title" content="We've been worrying about the wrong things in bread and Indomie.">
-<meta property="og:description" content="GMO bread? Cancer-causing noodles? I checked the measured data on two Nigerian staples. The popular rumours mostly fell apart — and the real risks turned out to be hiding in plain sight.">
+<meta property="og:description" content="GMO bread? Cancer-causing noodles? I checked the measured data on two Nigerian staples. The popular rumours mostly fell apart, and the real risks turned out to be hiding in plain sight.">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://ayoleyi-portfolio.vercel.app/images/bromate/og_card.png">
 <meta property="og:image:width" content="1200">
@@ -46,13 +46,13 @@ a { color: inherit; }
 
 .wrap { width: 100%; max-width: 74rem; margin-inline: auto; padding-inline: 1.25rem; }
 .prose { max-width: 44rem; }
+.prose p { margin: 0 0 1.05rem; }
 .link {
   display: inline-block; padding-block: 0.6rem; font-weight: 600;
   text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em;
 }
 .link:hover { text-decoration-thickness: 2px; }
 
-/* Masthead */
 .top { background: var(--night); color: var(--cloud); }
 .top .wrap { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; padding-block: 0.6rem; }
 .top a { font-weight: 600; text-decoration: underline; text-underline-offset: 0.3em; }
@@ -61,6 +61,7 @@ a { color: inherit; }
 .hero .wrap { padding-block: 4rem 4.5rem; }
 .hero h1 { font-size: clamp(2.3rem, 5.4vw, 3.8rem); line-height: 1.06; max-width: 22ch; }
 .hero .standfirst { margin-top: 1.4rem; max-width: 46rem; font-size: 1.2rem; color: var(--powder); }
+.hero .standfirst p { margin: 0 0 0.9rem; }
 .hero .meta { margin-top: 2rem; font-size: 0.95rem; color: var(--haze); }
 
 section { padding-block: 3.5rem; }
@@ -68,66 +69,8 @@ section + section { border-top: 1px solid var(--rule); }
 .section-title { font-size: clamp(1.9rem, 4vw, 2.75rem); line-height: 1.1; }
 .kicker { font-size: 0.88rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--soft); font-weight: 650; }
 
-/* Findings */
-.findings { display: grid; gap: 1.25rem; margin-top: 2rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
-.finding { background: var(--cloud); padding: 1.6rem; border-top: 3px solid var(--brass); }
-.finding .num { font-family: var(--font-display); font-size: clamp(2.2rem, 4.5vw, 3rem); line-height: 1; color: var(--brass-text); }
-.finding .num small { font-size: 0.42em; color: var(--soft); margin-left: 0.25rem; letter-spacing: 0; }
-.finding p { margin: 0.7rem 0 0; font-size: 1rem; }
-
-/* Figures & Evidence Photos */
-figure { margin: 2.5rem 0 0; background: var(--cloud); padding: 1.25rem; }
-figure img { display: block; width: 100%; height: auto; }
-figcaption { margin-top: 1rem; font-size: 0.95rem; color: var(--soft); }
-
-.evidence-grid {
-  display: grid; gap: 1.25rem; margin-top: 2rem;
-  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
-}
-.evidence-grid figure { margin: 0; }
-/* contain, not cover: the label photo is portrait and cropping it would
-   cut the very rows the caption points at. */
-.evidence-grid img {
-  aspect-ratio: 4 / 3; object-fit: contain;
-  background: #fff; border: 1px solid var(--rule);
-}
-
-/* Tables */
-.tablewrap { overflow-x: auto; margin-top: 2rem; }
-table { border-collapse: collapse; width: 100%; min-width: 34rem; font-size: 1rem; }
-th, td { text-align: left; padding: 0.85rem 1rem 0.85rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
-th { font-weight: 650; color: var(--soft); font-size: 0.9rem; letter-spacing: 0.04em; text-transform: uppercase; }
-td.verdict { font-weight: 650; white-space: nowrap; }
-.no { color: var(--brass-text); }
-.yes { color: var(--night); }
-.part { color: var(--soft); }
-
-.note { background: var(--cloud); border-left: 3px solid var(--brass); padding: 1.1rem 1.3rem; margin-top: 2rem; }
-.note p { margin: 0; }
-.note p + p { margin-top: 0.7rem; }
-
-ul.plain { padding-left: 1.1rem; }
-ul.plain li { margin-top: 0.75rem; }
-
-.limits { background: var(--slate); color: var(--cloud); }
-.limits a { color: var(--gold); }
-.limits .section-title { color: #fff; }
-.limits .kicker { color: var(--powder); }
-.limits td, .limits th { border-bottom-color: var(--slate-lift); }
-.limits th { color: var(--powder); }
-
-.thanks p { max-width: 44rem; }
-.thanks p + p { margin-top: 1.1rem; }
-
-footer { background: var(--night); color: var(--powder); }
-footer .wrap { padding-block: 2.5rem; }
-footer a { color: var(--gold); }
-
-/* Sticky section nav. Phone only: on a wide screen the page is short
-   enough to scan and the nav would just take up room. It sits after the
-   hero, so it scrolls with the page until it reaches the top. */
+/* Sticky section nav, phone only. */
 .secnav { display: none; }
-
 @media (max-width: 52rem) {
   .secnav {
     display: block; position: sticky; top: 0; z-index: 20;
@@ -148,14 +91,84 @@ footer a { color: var(--gold); }
   }
   .secnav a[aria-current="true"] { color: var(--gold); border-bottom-color: var(--gold); }
   .secnav a:focus-visible { outline-color: var(--gold); outline-offset: -3px; }
-  /* Anchors must clear the sticky bar. */
   html { scroll-padding-top: 3.1rem; }
 }
 
-/* On a phone a three-column table of sentences is unreadable: it either
-   scrolls sideways (and readers never discover it) or squeezes to a
-   column of single words. Stack each claim into its own card instead.
-   The header row is hidden visually but kept for assistive tech. */
+.findings { display: grid; gap: 1.25rem; margin-top: 2rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.finding { background: var(--cloud); padding: 1.6rem; border-top: 3px solid var(--brass); }
+.finding .num { font-family: var(--font-display); font-size: clamp(2.2rem, 4.5vw, 3rem); line-height: 1; color: var(--brass-text); }
+.finding .num small { font-size: 0.42em; color: var(--soft); margin-left: 0.25rem; letter-spacing: 0; }
+.finding .lead { margin: 0.7rem 0 0; font-size: 1rem; font-weight: 650; }
+.finding p { margin: 0.45rem 0 0; font-size: 0.97rem; color: var(--soft); }
+
+figure { margin: 2.5rem 0 0; background: var(--cloud); padding: 1.25rem; }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { margin-top: 1rem; font-size: 0.95rem; color: var(--soft); }
+
+.evidence-grid {
+  display: grid; gap: 1.25rem; margin-top: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+}
+.evidence-grid figure { margin: 0; }
+.evidence-grid img {
+  aspect-ratio: 4 / 3; object-fit: contain;
+  background: #fff; border: 1px solid var(--rule);
+}
+
+.tablewrap { overflow-x: auto; margin-top: 2rem; }
+table { border-collapse: collapse; width: 100%; min-width: 34rem; font-size: 1rem; }
+th, td { text-align: left; padding: 0.85rem 1rem 0.85rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-weight: 650; color: var(--soft); font-size: 0.9rem; letter-spacing: 0.04em; text-transform: uppercase; }
+td.verdict { font-weight: 650; white-space: nowrap; }
+.no { color: var(--brass-text); }
+.yes { color: var(--night); }
+.part { color: var(--soft); }
+
+.note { background: var(--cloud); border-left: 3px solid var(--brass); padding: 1.1rem 1.3rem; margin-top: 2rem; }
+.note p { margin: 0; }
+.note p + p { margin-top: 0.7rem; }
+
+ul.plain { padding-left: 1.1rem; }
+ul.plain li { margin-top: 0.85rem; }
+
+/* Advice list */
+.steps { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 1rem; }
+.steps li { background: var(--cloud); padding: 1.25rem 1.4rem; border-left: 3px solid var(--brass); }
+.steps strong { display: block; margin-bottom: 0.3rem; }
+.steps p { margin: 0; color: var(--soft); font-size: 0.98rem; }
+
+/* Collapsible researcher notes */
+details.notes { margin-top: 2.2rem; background: var(--cloud); border-left: 3px solid var(--haze); }
+details.notes > summary {
+  cursor: pointer; list-style: none; padding: 1rem 1.3rem;
+  font-weight: 650; display: flex; align-items: center; gap: 0.6rem;
+  min-height: 2.75rem;
+}
+details.notes > summary::-webkit-details-marker { display: none; }
+details.notes > summary::before {
+  content: ""; width: 0.55rem; height: 0.55rem;
+  border-right: 2px solid; border-bottom: 2px solid;
+  transform: translateY(-0.12rem) rotate(45deg); transition: transform 0.18s;
+}
+details.notes[open] > summary::before { transform: translateY(0.12rem) rotate(225deg); }
+details.notes .inner { padding: 0 1.3rem 1.3rem; max-width: 44rem; }
+details.notes .inner p { margin: 0 0 0.9rem; font-size: 0.99rem; }
+details.notes .inner p:last-child { margin-bottom: 0; }
+
+.limits { background: var(--slate); color: var(--cloud); }
+.limits a { color: var(--gold); }
+.limits .section-title { color: #fff; }
+.limits .kicker { color: var(--powder); }
+.limits td, .limits th { border-bottom-color: var(--slate-lift); }
+.limits th { color: var(--powder); }
+
+.thanks p { max-width: 44rem; }
+.thanks p + p { margin-top: 1.1rem; }
+
+footer { background: var(--night); color: var(--powder); }
+footer .wrap { padding-block: 2.5rem; }
+footer a { color: var(--gold); }
+
 @media (max-width: 52rem) {
   .tablewrap { overflow-x: visible; }
   table { min-width: 0; }
@@ -174,7 +187,6 @@ footer a { color: var(--gold); }
                letter-spacing: 0.07em; text-transform: uppercase; }
 }
 
-/* Tap targets and comfortable reading on small screens. */
 @media (max-width: 40rem) {
   body { font-size: 1.02rem; }
   section { padding-block: 2.75rem; }
@@ -196,7 +208,7 @@ footer a { color: var(--gold); }
 
 <div class="top on-dark">
   <div class="wrap">
-    <a href="/">&larr; Mr. Ayoleyi Gbenga-Ayodeji Marvelous</a>
+    <a href="/">&larr; Ayoleyi Gbenga-Ayodeji</a>
     <a href="https://github.com/Ayoleyi-dev/bromate-acrylamide-exposure-study">Code and data on GitHub</a>
   </div>
 </div>
@@ -205,60 +217,72 @@ footer a { color: var(--gold); }
   <div class="wrap">
     <p class="kicker" style="color:var(--gold)">Food safety &amp; data check</p>
     <h1 style="margin-top:1rem">We've been worrying about the wrong things in bread and Indomie.</h1>
-    <p class="standfirst">
-      If you live in Nigeria, you've heard the warnings: bread is "GMO," Indomie causes
-      cancer, and both are slowly killing us or making us gain unhealthy weight. Instead
-      of arguing from WhatsApp broadcasts, I checked the actual lab measurements and
-      noodle labels. The viral rumours mostly fell apart — and the real problems turned
-      out to be hiding in plain sight.
-    </p>
-    <p class="meta">
-      Ayoleyi Gbenga-Ayodeji Marvelous &middot; Department of Biochemistry, University of Lagos
-      &middot; December 2026
-    </p>
+    <div class="standfirst">
+      <p>
+        If you live in Nigeria you have heard at least one of these: the bread is
+        "GMO," Indomie causes cancer, and both are quietly ruining our health.
+      </p>
+      <p>
+        So instead of arguing from WhatsApp broadcasts, I went to the measurements.
+        I re-analysed published laboratory results on 100 loaves, and read the label
+        on an actual pack of Indomie bought here in Nigeria. I did not run the lab
+        tests myself; I worked with other people's published numbers and with the
+        printed pack.
+      </p>
+      <p>
+        Most of the rumours fell apart. The real problems turned out to be
+        different ones, hiding in plain sight.
+      </p>
+    </div>
+    <p class="meta">Ayoleyi Gbenga-Ayodeji &middot; December 2026</p>
   </div>
 </header>
 
 <nav class="secnav" aria-label="Sections of this article">
   <ul class="secnav-scroll">
-    <li><a href="#findings">Findings</a></li>
+    <li><a href="#summary">In summary</a></li>
     <li><a href="#bread">Bread</a></li>
-    <li><a href="#method">Method</a></li>
+    <li><a href="#method">Measuring risk</a></li>
     <li><a href="#noodles">Noodles</a></li>
     <li><a href="#myths">Myth check</a></li>
     <li><a href="#blindspot">Blind spot</a></li>
     <li><a href="#limits">Limits</a></li>
+    <li><a href="#doing">What to do</a></li>
     <li><a href="#thanks">Thanks</a></li>
   </ul>
 </nav>
 
 <main>
 
-<section id="findings">
+<section id="summary">
   <div class="wrap">
-    <p class="kicker">The short version</p>
+    <p class="kicker">In summary</p>
     <h2 class="section-title" style="margin-top:0.6rem">Four numbers that flip the story</h2>
     <p class="prose" style="margin-top:1.2rem">
-      Both staples really do have a health problem — just not the ones people usually
-      blame. The bread issue is an illegal chemical. The instant noodle issue is salt.
+      Both staples really do have a problem. Neither is the problem people usually
+      name. With the bread it is an illegal chemical. With the noodles it is salt.
     </p>
 
     <div class="findings">
       <div class="finding">
         <div class="num">62<small>%</small></div>
-        <p>of sampled bread loaves in Benin City still tested positive for potassium bromate — a cancer-linked baking chemical NAFDAC banned in 2003. In a Finnish comparison group, it was 16%.</p>
+        <p class="lead">of sampled Benin City loaves still contained potassium bromate.</p>
+        <p>That is 31 of 50 loaves, of a chemical NAFDAC banned in 2003. In a Finnish comparison set it was 8 of 50. These are 50 loaves from one city, not a national survey.</p>
       </div>
       <div class="finding">
-        <div class="num">11<small>–434</small></div>
-        <p>safety buffer for bromate in bread, when health agencies want at least 10,000 — 11 for a heavy bread eater and an average loaf, 434 for a typical eater and a typical loaf. By far the biggest chemical risk across both foods.</p>
+        <div class="num">23<small>&ndash;909&times;</small></div>
+        <p class="lead">short of the safety target for bromate.</p>
+        <p>Toxicologists want a safety margin of at least 10,000 between a harmful dose and what people actually eat. These loaves reach a few hundred at best. Lower is worse, and this is the worst result in either food.</p>
       </div>
       <div class="finding">
         <div class="num">94<small>%</small></div>
-        <p>of an adult's entire daily sodium limit in a single ₦400, 120&nbsp;g Indomie Super Pack. Salt — not cancer chemicals — is the real, measurable issue with noodles.</p>
+        <p class="lead">of a day's salt limit in one pack of Indomie.</p>
+        <p>A single ₦400, 120&nbsp;g Super Pack, before anything else you eat that day. Salt, not a hidden cancer chemical, is the measurable problem with instant noodles.</p>
       </div>
       <div class="finding">
         <div class="num">11<small>%</small></div>
-        <p>of your daily iron and zinc in one pack. Contrary to the "zero nutrition" myth, noodles are fortified with B vitamins and vitamin A — they just fall short on the two minerals Nigerians lack most.</p>
+        <p class="lead">of your daily iron and zinc in that same pack.</p>
+        <p>The "zero nutrition" claim is wrong: the pack is genuinely fortified with B vitamins and vitamin A. It just falls short on the two minerals Nigerians most commonly lack.</p>
       </div>
     </div>
   </div>
@@ -270,32 +294,41 @@ footer a { color: var(--gold); }
     <h2 class="section-title" style="margin-top:0.6rem">Forget GMO rumours. An illegal chemical is still in the dough.</h2>
     <div class="prose">
       <p style="margin-top:1.4rem">
-        While people argue about "GMO wheat," a much older, proven problem never left
-        Nigerian bakeries: <strong>potassium bromate</strong>. Bakers add it to flour
-        because it makes bread rise taller, look whiter, and stay soft for cheap. The
-        catch is that it damages DNA and causes kidney and thyroid tumours in lab
-        animals — the WHO's cancer agency classifies it as a possible human carcinogen.
-        The UK banned it in 1990, the EU in 1992, and NAFDAC banned it in Nigeria in 2003.
+        While people argue about "GMO wheat," an older and better documented problem
+        never left Nigerian bakeries: <strong>potassium bromate</strong>.
       </p>
       <p>
-        Two decades after that ban, researchers bought 50 loaves across Benin City and
-        compared them with 50 loaves bought in Helsinki, Finland. Measurable bromate
-        showed up in <strong>62% of the Benin City loaves</strong> versus 16% of the
-        Finnish ones. More importantly, look at the amounts: the worst Finnish loaf held
-        5.3&nbsp;µg/g. Four Benin City loaves crossed 100&nbsp;µg/g, and one loaf went
-        completely off the top of the lab instrument's scale at over 1,000&nbsp;µg/g.
+        Bakers add it because it makes bread rise taller, look whiter and stay soft,
+        cheaply. The catch is that it damages DNA and causes kidney and thyroid
+        tumours in laboratory animals. The WHO's cancer agency classifies it as a
+        possible human carcinogen. The UK banned it in 1990, the EU in 1992, and
+        NAFDAC banned it in Nigeria in 2003.
+      </p>
+      <p>
+        Two decades after that ban, researchers bought 50 loaves across Benin City
+        and 50 in Helsinki, Finland. Bromate was detected in <strong>62% of the
+        Benin City loaves</strong> against 16% of the Finnish ones.
+      </p>
+      <p>
+        The amounts matter more than the count. The highest Finnish reading was
+        5.3&nbsp;ppm. Four Benin City loaves passed 100&nbsp;ppm, and one went
+        straight off the top of the instrument's scale, above 1,000&nbsp;ppm.
+      </p>
+      <p style="font-size:0.98rem; color:var(--soft)">
+        One unit for the whole article: <strong>ppm</strong> means parts per million.
+        One ppm is one milligram of bromate in one kilogram of bread. It is the same
+        thing as the µg/g you will see on the charts.
       </p>
     </div>
 
     <figure>
       <img src="/images/bromate/fig1_bromate_distribution.png"
-           alt="Dot plot comparing bromate levels in 50 Benin City loaves and 50 Helsinki loaves. 31 of 50 Nigerian loaves had detectable bromate spreading from roughly 1 to over 1,000 micrograms per gram. Only 8 of 50 Finnish loaves had detectable bromate, all clustered at 5.3 or below.">
+           alt="Dot plot comparing bromate in 50 Benin City loaves and 50 Helsinki loaves. 31 of 50 Nigerian loaves had detectable bromate, spread from about 1 to over 1,000 parts per million. Only 8 of 50 Finnish loaves had any, all at 5.3 or below.">
       <figcaption>
-        Each dot is one loaf of bread (drawn on a stretched scale because the highest
-        Nigerian loaves are hundreds of times larger than the Finnish ones). Loaves where
-        the machine found nothing above its 0.77&nbsp;µg/g cutoff are counted separately
-        instead of plotted at zero, because "too small to detect" does not prove zero.
-        Data: Osemwowa &amp; Pohjanvirta (2023), Table 1.
+        Each dot is one loaf. The scale is stretched, because the worst Nigerian
+        loaves are hundreds of times higher than the Finnish ones. Loaves where the
+        instrument found nothing are counted on the left rather than plotted at
+        zero. Data: Osemwowa &amp; Pohjanvirta (2023), Table 1.
       </figcaption>
     </figure>
   </div>
@@ -303,41 +336,45 @@ footer a { color: var(--gold); }
 
 <section id="method">
   <div class="wrap">
-    <p class="kicker">How safety is judged</p>
-    <h2 class="section-title" style="margin-top:0.6rem">Why you can't score salt and carcinogens on the same scale</h2>
+    <p class="kicker">Measuring risk</p>
+    <h2 class="section-title" style="margin-top:0.6rem">Why salt and carcinogens cannot share a scale</h2>
     <div class="prose">
       <p style="margin-top:1.4rem">
-        People often ask, <em>"Which one is worse, bread or Indomie?"</em> Science doesn't
-        use one single score for everything, because your body handles different
-        substances in completely different ways.
+        People ask which is worse, the bread or the Indomie. Science does not have a
+        single score for that, because your body deals with the two substances in
+        completely different ways.
       </p>
       <p>
-        For <strong>salt</strong>, your body actually needs a small amount, so health
-        agencies like the WHO set a simple daily cap (2,000&nbsp;mg of sodium) and we check
-        how much of that cap one meal eats up.
+        <strong>Salt is a nutrient.</strong> Your body needs some sodium to work, so
+        health agencies set a daily ceiling, 2,000&nbsp;mg for an adult, and we check
+        how much of that ceiling one meal uses.
       </p>
       <p>
-        For <strong>DNA-damaging chemicals</strong> like bromate (or acrylamide, which
-        forms naturally whenever starchy food is baked brown or fried), there is no
-        officially "safe" dose. Instead, toxicologists calculate a
-        <strong>safety buffer</strong> — technically called a <em>Margin of Exposure</em>.
-        You compare the dose that causes harm in lab studies against the amount a 60&nbsp;kg
-        adult actually eats. Regulators want that safety buffer to be at least
-        <strong>10,000</strong>. The smaller the number, the bigger the worry.
+        <strong>DNA-damaging chemicals are different.</strong> For bromate there is
+        no amount anyone will call safe. So instead of a ceiling, toxicologists
+        measure a <em>safety margin</em>: the gap between the dose that caused harm
+        in laboratory studies and the dose people actually get from food.
+      </p>
+      <p>
+        Think of it like designing a bridge. You do not build it to hold exactly the
+        traffic you expect; you build in a margin of many times over. For a
+        cancer-linked chemical in food, regulators want that margin to be at least
+        <strong>10,000</strong>. The smaller the margin, the bigger the worry.
+      </p>
+      <p>
+        Benin City bread comes in at a margin of 434 for a typical bread eater and a
+        typical loaf, falling to 11 for a heavy eater and an average loaf. Those are
+        the numbers behind the "23 to 909 times short" in the summary above.
       </p>
     </div>
 
     <figure>
       <img src="/images/bromate/fig2_margin_of_exposure.png"
-           alt="Horizontal bar chart comparing safety buffers. Bromate from an average loaf gives 11 for a heavy bread eater and 31 for a typical one; from a typical loaf, 153 and 434. Acrylamide from one pack of noodles gives 1,063, and from bread 4,963. All fall below the 10,000 target, with bromate far lower than the rest.">
+           alt="Horizontal bar chart of safety margins. Bromate from an average loaf gives 11 for a heavy bread eater and 31 for a typical one; from a typical loaf, 153 and 434. Acrylamide from one pack of noodles gives 1,063, and from bread 4,963. All fall below the 10,000 target, with bromate far lower than the rest.">
       <figcaption>
-        Shorter bar means higher concern. Bread intake here is measured from the
-        national food survey — 24.6&nbsp;g/day for a typical eater, 69.6&nbsp;g/day for
-        a heavy one — not assumed. While browned and fried foods everywhere fall under
-        the ideal 10,000 buffer for acrylamide, potassium bromate in Benin City bread
-        sits 10 to 100 times lower still, making it the clear standout risk. (The exact
-        bromate benchmark is provisional, so focus on the huge gap between the bars
-        rather than the exact digits.)
+        Shorter bar means more concern. How much bread people eat is measured from
+        the national food survey, not assumed: 24.6&nbsp;g a day for a typical
+        eater, 69.6&nbsp;g for a heavy one.
       </figcaption>
     </figure>
   </div>
@@ -349,18 +386,20 @@ footer a { color: var(--gold); }
     <h2 class="section-title" style="margin-top:0.6rem">Not a cancer story. A salt story.</h2>
     <div class="prose">
       <p style="margin-top:1.4rem">
-        Indomie takes most of the heat in Nigerian health conversations. Yet when you check
-        the chemistry, the scariest claims don't stick. Potassium bromate isn't even used
-        in instant noodles — it only works on yeast-risen bread dough, whereas noodles are
-        rolled, steamed, and flash-fried. What about acrylamide (the browning chemical
-        people link to cancer)? One 120&nbsp;g pack sits in roughly the same risk band as
-        eating ordinary bread every day. And on the actual Nigerian pack we inspected,
-        there is <strong>no TBHQ, BHA, or BHT</strong> — the petroleum-based preservatives
-        viral posts constantly warn about.
+        Indomie takes most of the heat in Nigerian health conversations. The scariest
+        claims do not survive contact with the chemistry.
       </p>
       <p>
-        So why should you still be careful with instant noodles? Flip the pack over and
-        look at the salt.
+        Potassium bromate is not used in instant noodles at all. It only works on
+        yeast-risen bread dough, and a noodle block is rolled, steamed and
+        flash-fried instead. As for acrylamide, the browning chemical people link to
+        cancer, one 120&nbsp;g pack sits in roughly the same risk band as a day of
+        ordinary bread. And the Nigerian pack we inspected declares
+        <strong>no TBHQ, BHA or BHT</strong>, the petroleum-based preservatives viral
+        posts keep warning about.
+      </p>
+      <p>
+        So why be careful with instant noodles? Turn the pack over and read the salt.
       </p>
     </div>
 
@@ -369,60 +408,61 @@ footer a { color: var(--gold); }
         <img src="/images/bromate/indomie_pack_front.jpg"
              alt="Photograph of a 120 g Indomie Chicken Flavour Super Pack bought in Nigeria, priced at 400 naira.">
         <figcaption>
-          Primary source: the actual ₦400, 120&nbsp;g Indomie Chicken Flavour Super Pack
-          sold in Nigeria (Dufil Prima Foods, NAFDAC 01-0877) — not a foreign online listing.
+          The actual ₦400, 120&nbsp;g Indomie Chicken Flavour Super Pack sold here
+          (Dufil Prima Foods, NAFDAC 01-0877), not a foreign online listing.
         </figcaption>
       </figure>
       <figure>
         <img src="/images/bromate/indomie_pack_label.jpg"
-             alt="Close-up photograph of the back nutrition table showing 430 kcal and 4 g salt per 100 g, alongside added vitamins.">
+             alt="Close-up of the back nutrition table showing 430 kcal and 4 g salt per 100 g, alongside added vitamins.">
         <figcaption>
-          The back panel: 430&nbsp;kcal and 4&nbsp;g of salt per 100&nbsp;g, fortified
-          vitamins, and no declared synthetic antioxidants (no E319/TBHQ, E320, or E321).
+          The back panel: 430&nbsp;kcal and 4&nbsp;g of salt per 100&nbsp;g, added
+          vitamins, and no declared synthetic antioxidants.
         </figcaption>
       </figure>
     </div>
 
     <div class="note">
-      <p><strong>A label trap almost everyone misses.</strong> The Indomie pack lists
-      <em>salt</em> (4&nbsp;g per 100&nbsp;g), not <em>sodium</em>. Table salt is only
-      39.34% sodium, so 4&nbsp;g of salt equals 1,574&nbsp;mg of sodium per 100&nbsp;g —
-      or <strong>1,888&nbsp;mg in the full 120&nbsp;g Super Pack</strong>. If you read
-      "4&nbsp;g" straight as sodium, you exaggerate it 2.5 times.</p>
-      <p>On the flip side, the pack prints "70% daily value" using a higher 2,300&nbsp;mg
-      limit. Against the stricter World Health Organization daily limit of 2,000&nbsp;mg,
-      that single pack actually uses up <strong>94% of your salt allowance for the entire
-      day</strong> — before you even add stew, egg, suya, or another meal.</p>
+      <p><strong>The label says salt. It does not say sodium.</strong> This is where
+      most people trip up. Table salt is only 39.34% sodium, so the 4&nbsp;g of salt
+      per 100&nbsp;g works out at about 1,574&nbsp;mg of sodium. Read "4&nbsp;g" as
+      sodium and you overstate it two and a half times.</p>
+      <p>Across the full 120&nbsp;g pack that is <strong>1,888&nbsp;mg of
+      sodium</strong>. The WHO says stay under 2,000&nbsp;mg a day. So one pack uses
+      <strong>94% of your salt allowance for the whole day</strong>, before stew,
+      egg, suya or anything else.</p>
+      <p>The pack's own "70% daily value" is measured against a more generous
+      2,300&nbsp;mg limit, which is why it looks smaller there.</p>
     </div>
 
     <figure>
       <img src="/images/bromate/fig3_indomie_vs_limits.png"
-           alt="Meter chart showing one 120 g pack of Indomie reaches 94% of the WHO daily sodium limit and 38% of the saturated fat limit. Two packs hit 189% of the sodium limit and 76% of saturated fat.">
+           alt="Meter chart. One 120 g pack of Indomie reaches 94% of the WHO daily sodium limit and 38% of the saturated fat limit. Two packs reach 189% of sodium and 76% of saturated fat.">
       <figcaption>
-        Indomie Chicken Flavour Super Pack (120&nbsp;g, ₦400). Eating two packs in a day
-        pushes you to 189% of the WHO daily sodium cap — a real, long-term driver of high
-        blood pressure. Limits: WHO 2,000&nbsp;mg sodium/day; saturated fat under 10% of a
-        2,000&nbsp;kcal diet.
+        Two packs in a day puts you at 189% of the WHO sodium limit, which over years
+        is a real driver of high blood pressure.
       </figcaption>
     </figure>
 
     <div class="prose">
       <p style="margin-top:2.5rem">
-        One more surprise: people love saying instant noodles have "zero nutritional
-        value." That's also false. One Super Pack gives you <strong>12&nbsp;g of
-        protein</strong> and serious doses of added vitamins (especially riboflavin,
-        niacin, thiamin, and vitamin A). The real catch is <em>which</em> nutrients are
-        missing: <strong>iron and zinc</strong> — two of Nigeria's heaviest deficiency
-        problems — sit down at just 11% each.
+        One more surprise. People say instant noodles have "zero nutritional value."
+        That is also false.
+      </p>
+      <p>
+        A Super Pack gives you <strong>12&nbsp;g of protein</strong> and real doses of
+        added vitamins, especially riboflavin, niacin, thiamin and vitamin A. The
+        catch is which nutrients are missing: <strong>iron and zinc</strong>, two of
+        Nigeria's heaviest deficiency problems, sit at just 11% each.
       </p>
     </div>
 
     <figure>
       <img src="/images/bromate/fig4_fortification.png"
-           alt="Horizontal bar chart showing micronutrients per 120 g pack as a percentage of daily value: riboflavin 124%, niacin 62%, thiamin 61%, vitamin B6 47%, vitamin A 46%, folic acid 38%, vitamin B12 34%, pantothenate 18%, iron 11%, zinc 11%, calcium 2%.">
+           alt="Horizontal bar chart of micronutrients per 120 g pack as a percentage of daily value: riboflavin 124%, niacin 62%, thiamin 61%, vitamin B6 47%, vitamin A 46%, folic acid 38%, vitamin B12 34%, pantothenate 18%, iron 11%, zinc 11%, calcium 2%.">
       <figcaption>
-        Nutrients printed on the 120&nbsp;g pack. It is genuinely fortified — just weakest
-        on iron and zinc, the two minerals Nigerians struggle with most.
+        Taken from the printed pack. Genuinely fortified, just weakest exactly where
+        Nigerian diets are already weakest.
       </figcaption>
     </figure>
   </div>
@@ -431,10 +471,10 @@ footer a { color: var(--gold); }
 <section id="myths">
   <div class="wrap">
     <p class="kicker">Myth check</p>
-    <h2 class="section-title" style="margin-top:0.6rem">What we say vs. what the evidence shows</h2>
+    <h2 class="section-title" style="margin-top:0.6rem">What we say against what the evidence shows</h2>
     <p class="prose" style="margin-top:1.4rem">
-      These are the exact claims that sparked this project. Here is how each one holds up
-      when checked against measured data instead of hearsay.
+      These are the claims that started this project. Here is how each one holds up
+      against measured data rather than hearsay.
     </p>
 
     <div class="tablewrap">
@@ -446,53 +486,53 @@ footer a { color: var(--gold); }
           <tr>
             <td>"Nigerian bread and noodles are made from GMO wheat."</td>
             <td class="verdict no">Not supported</td>
-            <td>None of Nigeria's wheat-exporting countries grow GM wheat commercially. Nigeria approved a permit to <em>import</em> HB4 wheat for milling in 2022 (never to plant it), and that permit ran until July 2025.</td>
+            <td>No GM wheat is grown commercially in the countries Nigeria buys wheat from. Nigeria approved a permit to <em>import</em> HB4 wheat for milling in 2022, never to plant it, and that permit ran to July 2025. This is about what the evidence shows today, not a guarantee about every future shipment.</td>
           </tr>
           <tr>
             <td>"GMO foods are shortening our lifespan."</td>
             <td class="verdict no">Not supported</td>
-            <td>Major scientific reviews (including the US National Academies) have found no credible evidence that approved GM foods harm human health. Global life expectancy rose from 64.6 years in 1990 to 73.8 in 2023.</td>
+            <td>Major scientific reviews, including the US National Academies, found no credible evidence that approved GM foods harm human health. Global life expectancy rose from 64.6 years in 1990 to 73.8 in 2023.</td>
           </tr>
           <tr>
             <td>"Indomie causes cancer."</td>
             <td class="verdict no">Not supported</td>
-            <td>The 2023 ethylene oxide scares involved a foreign variant not registered in Nigeria. NAFDAC ran lab tests on 114 Nigerian-made noodle samples and found zero ethylene oxide. Its browning chemical (acrylamide) risk matches ordinary bread.</td>
+            <td>The 2023 ethylene oxide scares involved a foreign variant never registered in Nigeria. NAFDAC tested 114 Nigerian-made noodle samples and found zero ethylene oxide. Its browning chemical, acrylamide, works out level with ordinary bread.</td>
           </tr>
           <tr>
             <td>"Indomie is packed with petroleum preservatives (TBHQ)."</td>
             <td class="verdict no">Not supported</td>
-            <td>The Nigerian pack declares no synthetic antioxidants at all — no TBHQ, BHA, or BHT. By law, if it were added, it would have to be listed.</td>
+            <td>The Nigerian pack declares no synthetic antioxidants at all: no TBHQ, BHA or BHT. By law they would have to be listed if added.</td>
           </tr>
           <tr>
             <td>"Indomie causes extreme weight gain on its own."</td>
-            <td class="verdict part">Half-true</td>
-            <td>There is no magic "fattening chemical" inside it. The issue is arithmetic: one Super Pack is <strong>516&nbsp;kcal</strong> — about a quarter of a 2,000&nbsp;kcal day — before you add eggs, oil or a second pack. Flash-fried refined noodles are calorie-dense yet low in fibre, so they don't keep you full for long, making it easy to eat again an hour later.</td>
+            <td class="verdict part">Half true</td>
+            <td>There is no magic fattening chemical in it. The issue is arithmetic: one Super Pack is <strong>516&nbsp;kcal</strong>, about a quarter of a 2,000&nbsp;kcal day, before you add eggs, oil or a second pack. Flash-fried refined noodles are calorie-dense and low in fibre, so they do not keep you full for long.</td>
           </tr>
           <tr>
             <td>"Instant noodles have zero nutritional value."</td>
             <td class="verdict no">Not supported</td>
-            <td>One Super Pack has 12&nbsp;g of protein plus 124% daily riboflavin, 62% niacin, 61% thiamin, and 46% vitamin A. Its weak spot is fibre, iron (11%), and zinc (11%).</td>
+            <td>One Super Pack has 12&nbsp;g of protein plus 124% daily riboflavin, 62% niacin, 61% thiamin and 46% vitamin A. Its weak spots are fibre, iron (11%) and zinc (11%).</td>
           </tr>
           <tr>
             <td>"Eating Indomie regularly is bad for you."</td>
             <td class="verdict yes">Supported</td>
-            <td>Yes — because of <strong>sodium</strong>, not secret toxins. One pack is 94% of your WHO daily limit, and two packs hit 189%, which raises blood-pressure risk over time. (Cutting back on the seasoning sachet helps immediately.)</td>
+            <td>Yes, because of <strong>sodium</strong>, not secret toxins. One pack is 94% of the WHO daily limit and two packs reach 189%, which raises blood pressure risk over time.</td>
           </tr>
           <tr>
             <td>"NAFDAC's 2003 ban ended bromate in Nigerian bread."</td>
             <td class="verdict no">Not supported</td>
-            <td>Over twenty years later, 62% of sampled Benin City loaves still had measurable potassium bromate.</td>
+            <td>Twenty years later, 62% of sampled Benin City loaves still contained measurable potassium bromate.</td>
           </tr>
         </tbody>
       </table>
     </div>
 
     <p class="prose" style="margin-top:2rem">
-      Notice the pattern: <strong>people's instincts were right, even when the rumours
-      were wrong.</strong> You really should be cautious about eating both foods every
-      day — not because of WhatsApp conspiracy theories about GMOs or cancer-laced
-      noodles, but because of weak enforcement on an illegal bread additive and a massive
-      salt load hiding inside a cheap meal.
+      Notice the pattern. <strong>People's instincts were right even when their
+      reasoning was wrong.</strong> You should be careful about eating both of these
+      every day. Not because of conspiracy theories about GMOs or cancer-laced
+      noodles, but because of weak enforcement on an illegal bread additive and a
+      large salt load hiding inside a cheap meal.
     </p>
   </div>
 </section>
@@ -500,19 +540,26 @@ footer a { color: var(--gold); }
 <section id="blindspot">
   <div class="wrap">
     <p class="kicker">The part that worries me most</p>
-    <h2 class="section-title" style="margin-top:0.6rem">A "nothing found" result doesn't mean the bread is clean</h2>
+    <h2 class="section-title" style="margin-top:0.6rem">Does a clean test result mean the bread is safe?</h2>
     <div class="prose">
       <p style="margin-top:1.4rem">
-        Everything above rests on loaves where bromate was actually detected. But
-        38% of the Benin City loaves came back as <em>non-detect</em> — below what
-        the test could see. The natural assumption is that those ones are fine.
+        Not necessarily, and this is the part I did not expect.
       </p>
       <p>
-        They might not be. The cheap colour-change tests used here can only see down
-        to <strong>0.77&nbsp;µg/g</strong>. So I checked what a loaf sitting
-        <em>exactly</em> at that invisible-but-not-zero level would actually do to
-        someone, using the real Nigerian bread intake I measured from the national
-        survey.
+        Everything above rests on loaves where bromate was detected. But 38% of the
+        Benin City loaves came back with nothing found. The natural assumption is
+        that those ones are fine.
+      </p>
+      <p>
+        Here is the catch. The cheap colour-change test used in that study can only
+        detect bromate above <strong>0.77&nbsp;ppm</strong>. Anything underneath is
+        reported as not detected. That does not prove there was none. It means the
+        test could not see it.
+      </p>
+      <p>
+        So I asked what would happen to someone eating a loaf sitting just under
+        that invisible line, using the real Nigerian bread intake I measured from the
+        national food survey.
       </p>
     </div>
 
@@ -522,101 +569,147 @@ footer a { color: var(--gold); }
           <tr><th scope="col">Bread eater</th><th scope="col">Eats per day</th><th scope="col">Risk from a loaf the test calls clean</th></tr>
         </thead>
         <tbody>
-          <tr><td>Lightest 5% of eaters</td><td>8.3&nbsp;g</td><td class="verdict no">2× over the safety benchmark</td></tr>
-          <tr><td>Typical eater</td><td>24.6&nbsp;g</td><td class="verdict no">6× over</td></tr>
-          <tr><td>Heaviest 5% of eaters</td><td>69.6&nbsp;g</td><td class="verdict no">17× over</td></tr>
+          <tr><td>Lightest 5% of eaters</td><td>8.3&nbsp;g</td><td class="verdict no">2&times; over the safety benchmark</td></tr>
+          <tr><td>Typical eater</td><td>24.6&nbsp;g</td><td class="verdict no">6&times; over</td></tr>
+          <tr><td>Heaviest 5% of eaters</td><td>69.6&nbsp;g</td><td class="verdict no">17&times; over</td></tr>
         </tbody>
       </table>
     </div>
 
     <div class="note">
-      <p><strong>Every single bread eater — including the very lightest — exceeds
-      the safety benchmark from a loaf this test would pass.</strong> To actually
-      clear a loaf you would need a test that sees down to 0.128&nbsp;µg/g for a
-      typical eater, or 0.045&nbsp;µg/g to protect a heavy one. That is 6 to 17
-      times sharper than the screening test can manage.</p>
+      <p><strong>Even the lightest bread eaters pass the safety benchmark on a loaf
+      this test marks clean.</strong> To genuinely clear a loaf, the test would need
+      to be about 6 times sharper for a typical eater and 17 times sharper for a
+      heavy one.</p>
+      <p>It is like checking a wall for hairline cracks from across the street.
+      Seeing nothing does not mean there is nothing. It means you are not close
+      enough.</p>
     </div>
 
     <div class="prose">
       <p style="margin-top:2.2rem">
         To be fair to the method and to the regulators: these are the cheap, fast,
         low-equipment tests the original researchers specifically recommended for
-        places without expensive lab kit, and they do that job well. Proper
-        confirmatory laboratories use chromatography, which sees far deeper. The
-        point is narrower and more practical — <strong>a quick screening test
-        coming back clean is not proof that a loaf is safe</strong>, and it
-        shouldn't be treated as one.
+        places without expensive lab kit, and they do that job well. Confirmatory
+        laboratories use chromatography, which sees far deeper.
       </p>
       <p>
-        This also isn't a claim that the non-detect loaves are secretly
-        contaminated. For the Finnish comparison loaves there's good evidence the
-        other way: bromate has been banned across the EU since 1992, and a separate,
-        far more sensitive test showed their bromine sitting at the level you would
-        find in bread that never had any added. The honest conclusion is simply that
-        <em>for this test, "nothing found" and "safe" are not the same sentence</em>.
+        The point is narrower and more practical. <strong>A quick screening test
+        coming back clean is not proof that a loaf is safe</strong>, and it should
+        not be treated as one.
       </p>
       <p>
-        I should be careful about how new this is, because I went looking and the
-        answer was humbling. The <em>reasoning</em> is not mine and is not new:
-        Belgium's food safety committee published a formal version of it in 2019,
-        which derives an acceptable concentration from toxicity and consumption, and
-        then says in as many words that if the analytical method cannot reach that
-        concentration, <q>the sensitivity of the analytical method needs to be
-        improved</q>. That non-detects are not proof of absence is standard policy
-        at WHO, the US EPA, Health Canada and EFSA. Dietary bromate risk assessments
-        for Nigerian bread have also been published before.
-      </p>
-      <p>
-        What I can defend as a contribution is narrower: <strong>applying that
-        framework to this particular cheap screening assay, with bread intake
-        actually measured from the national survey rather than assumed.</strong>
-        That second part may matter more than it sounds — at least one published
-        Nigerian bromate assessment assumes 125&nbsp;g of bread per person per day,
-        where the survey says bread eaters average 30.4&nbsp;g. If that holds up, a
-        slice of this literature is working with an intake figure around four times
-        too high.
+        This is also not a claim that the non-detect loaves are secretly
+        contaminated. For the Finnish comparison loaves there is good evidence the
+        other way: bromate has been banned across the EU since 1992, and a far more
+        sensitive test showed their bromine sitting exactly where you would find it
+        in bread that never had any added.
       </p>
     </div>
+
+    <details class="notes">
+      <summary>Methodology and notes for researchers</summary>
+      <div class="inner">
+        <p>
+          <strong>Is this new?</strong> The reasoning is not mine and is not new.
+          Belgium's food safety committee published a formal version in 2019
+          (FASFC Opinion 15-2019), which derives an acceptable concentration from
+          toxicity and consumption data, then states that if the analytical method
+          cannot reach that concentration, the sensitivity of the method needs to be
+          improved. That non-detects are not proof of absence is standard policy at
+          WHO, the US EPA, Health Canada and EFSA. Dietary bromate risk assessments
+          for Nigerian bread have been published before.
+        </p>
+        <p>
+          <strong>What I can defend as a contribution</strong> is narrower: applying
+          that framework to this particular cheap screening assay, with bread intake
+          measured from GHS-Panel Wave 5 (4,715 households) rather than assumed. At
+          least one published Nigerian bromate assessment assumes 125&nbsp;g of bread
+          per person per day, where the survey puts bread eaters at 30.4&nbsp;g. If
+          that holds up, part of this literature is working with an intake figure
+          around four times too high.
+        </p>
+        <p>
+          <strong>Reconciling against other studies.</strong> A 2024 Ado-Ekiti study
+          reports 14 to 86 excess cancers per million, against roughly 4,800 per
+          million from the Benin City data. The gap resolves arithmetically: their
+          loaves average 0.043&nbsp;ppm against Benin City's 51.1, a factor of 1,193,
+          offset by their risk-per-ppm being 14.9 times higher than mine. The net is
+          about 80, which lands inside their reported range. Notably their highest
+          loaf sits about 18 times below the lowest value in any of six other
+          Nigerian studies, so the outlier needing explanation is theirs.
+        </p>
+        <p>
+          <strong>Two bookkeeping issues in the 2023 paper.</strong> Grain labels are
+          missing for individual loaves, and three loaves stained lightly below the
+          cutoff where the text mentions two. I tried to ask the authors, but no
+          working contact address is printed in the paper, the journal listing or the
+          repository copy, and the address I tried did not reach them. Both stay
+          open. Checked mathematically, neither changes the result.
+        </p>
+      </div>
+    </details>
   </div>
 </section>
 
 <section class="limits on-dark" id="limits">
   <div class="wrap">
     <p class="kicker">Being honest about the gaps</p>
-    <h2 class="section-title" style="margin-top:0.6rem">What this study cannot prove</h2>
+    <h2 class="section-title" style="margin-top:0.6rem">What this cannot prove</h2>
     <div class="prose">
       <p style="margin-top:1.4rem">
-        Good science tells you where the blind spots are. Before I even finished running
-        the numbers, I wrote down my limitations — that way I couldn't cherry-pick
-        excuses after seeing the results. There are seventeen now, and six have
-        since been solved by going and getting real data — photographing the actual
-        Nigerian Indomie pack, and pulling the national food survey. One of them was
-        added <em>against</em> myself, after a literature check showed my claim to
-        have found something new was too strong. Here are the main ones that still
-        stand:
+        Good science says where its blind spots are. I wrote these down before
+        finishing the numbers, so I could not pick convenient excuses afterwards.
+        Here are the main ones that still stand.
       </p>
       <ul class="plain">
-        <li><strong>The bread data is from Benin City, not all of Nigeria.</strong> It covers 50 loaves collected during one period. It is a serious warning sign, not a nationwide survey of every bakery in Lagos or Kano.</li>
-        <li><strong>Nigerian bromate studies disagree wildly with each other.</strong> Published results span about a thousandfold. Six studies across Uyo, Ibadan, Abuja, Kaduna, Jalingo and the East all land between roughly 1 and 12&nbsp;mg/kg. One Ado-Ekiti study found just 0.01–0.06&nbsp;mg/kg — its worst loaf lower than anyone else's best. Benin City sits inside the common range and stretches far above it. Until that spread is explained, nobody should be quoting a single national bromate number, mine included.</li>
-        <li><strong>The bread intake figures are household averages, not your plate.</strong> I measured them from the national food survey (GHS-Panel Wave 5, 4,715 households), which is a real improvement on the guesswork I started with — but it carries three caveats. It records a week of bread eaten <em>at home</em>, so bread bought from a street vendor on the way to work may be missing, which pushes the numbers <em>down</em>. It splits each household's bread equally between everyone in it, when a labourer and a toddler plainly don't eat the same. And every dose here assumes a 60&nbsp;kg adult, so none of it should be read as applying to children, who eat less but weigh much less.</li>
-        <li><strong>One extreme loaf pulls the average way up.</strong> A single Benin City loaf went above 1,000&nbsp;µg/g (past what the lab machine could measure). Removing just that one loaf drops the average by 38%, which is why I always show the middle (median) loaf alongside the average.</li>
-        <li><strong>The bromate "safety buffer" is a rough benchmark.</strong> Unlike acrylamide, global food agencies don't publish one standard food-safety number for bromate. The exact digits could shift, but bromate is so far below the rest that its #1 risk ranking doesn't change.</li>
-        <li><strong>The lab test gets noisy at very low levels.</strong> The main colour-based test used in the original bread paper can overestimate tiny traces near its cutoff. However, a more precise follow-up test on a smaller batch of loaves confirmed that Nigerian bread truly carries far more bromine than Finnish bread.</li>
-        <li><strong>Acrylamide numbers came from outside Nigeria.</strong> Because no Nigerian lab survey existed for acrylamide in local bread or noodles, those figures were borrowed from UK and Asian studies as a general guide for the food type.</li>
+        <li><strong>This is Benin City, not Nigeria.</strong> Fifty loaves, one collection period. A serious warning sign, not a national survey of every bakery in Lagos or Kano.</li>
+        <li><strong>Nigerian bromate studies disagree wildly with each other.</strong> Published results span about a thousandfold. Six studies across Uyo, Ibadan, Abuja, Kaduna, Jalingo and the East land between roughly 1 and 12&nbsp;ppm. One Ado-Ekiti study found 0.01 to 0.06&nbsp;ppm, its worst loaf below everyone else's best. Until that spread is explained, nobody should quote a single national bromate number, mine included.</li>
+        <li><strong>Bread intake is a household average, not your plate.</strong> Using national survey data on 4,715 households beats guesswork, but three limits remain: it misses street-bought bread eaten away from home, it splits each household's bread equally between everyone in it, and every dose assumes a 60&nbsp;kg adult rather than a child.</li>
+        <li><strong>One extreme loaf pulls the average up.</strong> A single Benin City loaf went above 1,000&nbsp;ppm, past what the instrument could read. Removing just that loaf drops the average by 38%, which is why the typical loaf is always shown alongside the average.</li>
+        <li><strong>The bromate safety benchmark is provisional.</strong> Unlike acrylamide, food agencies do not publish one agreed reference number for bromate. The exact digits could shift. The ranking does not.</li>
+        <li><strong>The test gets noisy at very low levels.</strong> The colour-based method can overestimate tiny traces near its cutoff. A more precise follow-up test on a smaller batch confirmed Nigerian bread really does carry far more bromine than Finnish bread.</li>
+        <li><strong>Acrylamide figures came from outside Nigeria.</strong> No Nigerian survey exists for acrylamide in local bread or noodles, so those came from UK and Asian studies as a guide for the food type.</li>
+        <li><strong>A low safety margin is not a personal prediction.</strong> It says this exposure deserves concern and action. It does not tell any individual their chance of getting cancer.</li>
       </ul>
       <p style="margin-top:1.6rem">
-        I also noticed two small bookkeeping issues in the original 2023 bread paper
-        (missing grain labels for individual loaves, and three loaves staining lightly
-        below the cutoff where the paper mentioned two). I tried to ask the authors
-        about them, but no working contact address is printed anywhere in the paper,
-        the journal listing or the repository copy, and the address I tried did not
-        reach them. So both stay open. Checking them mathematically showed neither
-        changes the main takeaway.
-      </p>
-      <p>
-        <a class="link" href="https://github.com/Ayoleyi-dev/bromate-acrylamide-exposure-study/blob/main/LIMITATIONS.md">Read all seventeen limitations on GitHub</a>
+        <a class="link" href="https://github.com/Ayoleyi-dev/bromate-acrylamide-exposure-study/blob/main/LIMITATIONS.md">Read the full limitations register on GitHub</a>
       </p>
     </div>
+  </div>
+</section>
+
+<section id="doing">
+  <div class="wrap">
+    <p class="kicker">Practical</p>
+    <h2 class="section-title" style="margin-top:0.6rem">So what should you actually do?</h2>
+    <p class="prose" style="margin-top:1.4rem">
+      Nothing here is medical advice, and none of it requires giving up bread or
+      noodles. These are small habits that follow directly from the numbers above.
+    </p>
+
+    <ol class="steps">
+      <li>
+        <strong>Do not buy all your bread from one place.</strong>
+        <p>This one comes straight out of the statistics. Bromate levels vary enormously between bakeries, so the risk of being loyal to one bad supplier for years is far higher than the risk of occasionally buying from a bad one. Spreading your purchases spreads the risk.</p>
+      </li>
+      <li>
+        <strong>Stop treating extra-white, extra-fluffy bread as better bread.</strong>
+        <p>Height, whiteness and softness are exactly what bromate is added to produce. That look is not a sign of quality, and it may be a sign of the opposite.</p>
+      </li>
+      <li>
+        <strong>Use part of the seasoning sachet, not all of it.</strong>
+        <p>Most of a pack's sodium sits in the seasoning. Using half is the single fastest way to cut the biggest measurable problem with instant noodles, and most people do not notice much difference.</p>
+      </li>
+      <li>
+        <strong>Add an egg, some vegetables or beans to your noodles.</strong>
+        <p>It covers the exact gaps the label shows: fibre, iron and zinc. It also makes the meal more filling, which is the real reason noodles alone are easy to overeat.</p>
+      </li>
+      <li>
+        <strong>Count salt across the whole day, not per meal.</strong>
+        <p>One pack is already 94% of the daily limit. If noodles are lunch, the stew at dinner is where the day goes over.</p>
+      </li>
+    </ol>
   </div>
 </section>
 
@@ -626,27 +719,29 @@ footer a { color: var(--gold); }
     <h2 class="section-title" style="margin-top:0.6rem">With thanks</h2>
     <div style="margin-top:1.4rem">
       <p>
-        To <strong>Emmanuel Amos</strong>, for contributing to this work and sending clear
-        photographs of the actual Nigerian Indomie pack and carton. Without that primary
-        evidence, the noodle half of this study would still be stuck relying on foreign
-        online stores that couldn't even agree with each other.
+        To <strong>Emmanuel Amos</strong>, for contributing to this work and for
+        sending clear photographs of the actual Nigerian Indomie pack and carton.
+        Without that primary evidence the noodle half of this study would still be
+        running on foreign online listings that could not even agree with each other.
       </p>
       <p>
-        To <strong>Treasure</strong>, for sparking the whole thing. This project began as
-        a back-and-forth with her about what is really inside the everyday food we eat —
-        and as it turned out, her gut feeling that both staples deserved scrutiny was spot
-        on, even if the real culprits weren't the ones everyone talks about.
+        To <strong>Treasure Omoyeni</strong>, for sparking the whole thing. This
+        project began as a back and forth with her about what is really inside the
+        food we eat every day. As it turned out, her instinct that both staples
+        deserved scrutiny was right, even if the real culprits were not the ones
+        everyone talks about.
       </p>
       <p>
         To <strong>Etinosa Usiosefe Osemwowa</strong> and <strong>Professor Raimo
-        Pohjanvirta</strong> of the University of Helsinki, who published their 2023 bread
-        study open access under CC&nbsp;BY&nbsp;4.0 with the full loaf-by-loaf table.
-        Independent checks like this only work when scientists share their raw numbers.
+        Pohjanvirta</strong> of the University of Helsinki, who published their 2023
+        bread study open access under CC&nbsp;BY&nbsp;4.0 with the full loaf by loaf
+        table. Independent checks like this one only work when scientists share their
+        raw numbers.
       </p>
       <p>
-        To the staff of the <strong>Department of Biochemistry, University of Lagos</strong>,
-        and everyone who read a draft, pushed back on a claim, or asked the awkward
-        question that sent me back to the data. Any mistakes left are mine.
+        And to everyone who read a draft, pushed back on a claim, or asked the
+        awkward question that sent me back to the data. Any mistakes that remain are
+        mine.
       </p>
     </div>
   </div>
@@ -698,7 +793,6 @@ footer a { color: var(--gold); }
       if (key === id) links[key].setAttribute('aria-current', 'true');
       else links[key].removeAttribute('aria-current');
     });
-    // Only pull the chip into view when the nav is actually stuck.
     var chip = links[id];
     var bar = nav.querySelector('.secnav-scroll');
     if (!chip || !bar || bar.scrollWidth <= bar.clientWidth) return;
@@ -707,16 +801,13 @@ footer a { color: var(--gold); }
   }
 
   // The section you are reading is the LAST one whose top has passed under
-  // the sticky bar - not the topmost one still on screen, which would stay
-  // stuck on whichever section started highest.
+  // the sticky bar, not the topmost one still on screen.
   function update() {
     var line = nav.getBoundingClientRect().height + 12;
     var best = sections[0].id;
     for (var i = 0; i < sections.length; i++) {
       if (sections[i].getBoundingClientRect().top <= line) best = sections[i].id;
     }
-    // At the very bottom, the last section is the one being read even if
-    // it never cleared the line.
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
       best = sections[sections.length - 1].id;
     }
