@@ -35,5 +35,10 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
+    <!-- Vercel Web Analytics. Plain script rather than @vercel/analytics so the
+         same one-liner also works on the static pages in public/work/, which are
+         served outside this React bundle. Needs Web Analytics enabled in the
+         Vercel project settings before any data appears. -->
+    <script defer src="/_vercel/insights/script.js"></script>
   </body>
 </html>
