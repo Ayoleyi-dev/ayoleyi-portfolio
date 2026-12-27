@@ -93,6 +93,45 @@ export const MusicChart = () => (
   </Figure>
 );
 
+// One made-up week at a bakery, the same figures as the live demo. What the shop kept is in brass.
+// The costs are steps of one slate, darkest first, because the order is by size.
+const week = [
+  { label: 'What the shop kept', value: 264300, fill: 'var(--color-brass)', text: '#fff', main: true },
+  { label: 'Ingredients', value: 219000, fill: '#34414d', text: '#fff' },
+  { label: 'Fuel and gas', value: 72500, fill: '#566572', text: '#fff' },
+  { label: 'Staff', value: 70000, fill: '#7a8996', text: '#0b0f14' },
+  { label: 'Everything else', value: 60000, fill: '#98a6b2', text: '#0b0f14' },
+];
+const taken = week.reduce((sum, w) => sum + w.value, 0);
+const point = (turn, radius) => [100 + radius * Math.sin(turn * 2 * Math.PI), 100 - radius * Math.cos(turn * 2 * Math.PI)];
+const slices = week.map((w, i) => {
+  const from = week.slice(0, i).reduce((sum, x) => sum + x.value, 0) / taken;
+  const share = w.value / taken;
+  const [x1, y1] = point(from, 98);
+  const [x2, y2] = point(from + share, 98);
+  return { ...w, share: `${Math.round(share * 100)}%`, at: point(from + share / 2, 66), d: `M100 100 L${x1} ${y1} A98 98 0 ${share > 0.5 ? 1 : 0} 1 ${x2} ${y2} Z` };
+});
+
+export const TrackerChart = () => (
+  <Figure title={`Where one week’s ${naira(taken)} went`} note="Sample data. The live demo redraws this as you add sales and expenses.">
+    <div className="grid items-center gap-x-8 gap-y-6 sm:grid-cols-[13rem_1fr]">
+      <svg viewBox="0 0 200 200" aria-hidden="true" className="mx-auto w-full max-w-[13rem]">
+        {slices.map((s) => <path key={s.label} d={s.d} fill={s.fill} stroke="var(--color-cloud)" strokeWidth="2"><title>{`${s.label}: ${naira(s.value)}`}</title></path>)}
+        {slices.map((s) => <text key={s.label} x={s.at[0]} y={s.at[1]} fill={s.text} textAnchor="middle" dominantBaseline="central" className="pointer-events-none text-[0.95rem] font-semibold">{s.share}</text>)}
+      </svg>
+      <ul className="flex flex-col gap-2">
+        {slices.map((s) => (
+          <li key={s.label} className="flex items-baseline gap-3">
+            <span aria-hidden="true" className="size-3 shrink-0" style={{ background: s.fill }} />
+            <span className={`flex-1 ${s.main ? 'font-semibold' : 'text-soft'}`}>{s.label}</span>
+            <span className={`font-display text-xl whitespace-nowrap ${s.main ? 'text-brass-text' : ''}`}>{naira(s.value)}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </Figure>
+);
+
 // Predicted AutoDock Vina scores in kcal/mol, from the pose files in the Ai-Homology-Modeling repo.
 const docking = [
   { label: 'Sanguinarine', value: -8.3, main: true },

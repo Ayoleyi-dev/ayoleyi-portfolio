@@ -2,6 +2,9 @@
 const GH = 'https://github.com/Ayoleyi-dev';
 const MA = 'https://ayoleyi-dev.github.io/Marvelous-Ascent';
 
+// For business owners rather than recruiters: what I build, and how to reach me on WhatsApp.
+export const businessPage = `${MA}/ayoleyi.html`;
+
 export const email = 'ayoleyi05@gmail.com';
 export const mainCv = '/Ayoleyi_Data_Analytics_CV.pdf';
 
@@ -96,6 +99,22 @@ export const projects = [
     links: [
       { label: 'Read the summary', href: `${GH}/My_Musical_DNA-_ANALYSIS/blob/main/reports/executive_summary.md` },
       { label: 'View the code', href: `${GH}/My_Musical_DNA-_ANALYSIS` },
+    ],
+  },
+  {
+    id: 'tracker',
+    group: 'Data projects',
+    chart: 'tracker',
+    finding: 'A shop owner can see who owes them, and where the money went',
+    name: 'Money tracker for small shops, built with JavaScript',
+    summary:
+      'It turns a week of sales, expenses and a stock count into one page. In the sample week, a bakery took ₦685,800 and kept ₦264,300. It also shows ₦78,800 to follow up: two unpaid balances, and 14 meat pies missing from the count. Add a sale in your own name and watch it change.',
+    limit: 'The bakery is made up, and the page is a demo that saves nothing.',
+    checked:
+      'An Excel version of the same week gives the same totals. Browser tests add sales, part payments, expenses and wrong entries, then compare every figure and the size of every chart slice with the expected answer, from small phones to laptops. What people type is never sent or saved.',
+    links: [
+      { label: 'Try the money tracker', href: `${MA}/money-tracker.html` },
+      { label: 'View the code', href: `${GH}/Marvelous-Ascent/blob/main/money-tracker.js` },
     ],
   },
 ];

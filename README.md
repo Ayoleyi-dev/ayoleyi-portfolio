@@ -48,6 +48,7 @@ npm run cv         # rebuild the four CV PDFs from cv/*.html
 | Add a website image | Put it in `public/images/`, then set `image` and `size` in `websites` |
 | Add a long-form case study | A standalone HTML file in `public/work/`. It is served as-is at `/work/<name>.html`, outside the React build, so it inlines its own copy of the design tokens from `src/index.css` — if you change a colour or font there, update the case studies too. Link it from the project's `links` in `content.js`. |
 | Change headline / current role | `src/components/Hero.jsx` |
+| Change the picture shown when the link is shared | `public/images/share.jpg`, 1200 × 630. Keep the face and words in the middle 600 px, because some apps crop it to a square. Give a new picture a new file name, since apps remember the old one |
 | Change the Google / LinkedIn preview text | the three `description` tags in `index.html` |
 | Update a CV | `cv/*.html`, then `npm run cv` |
 

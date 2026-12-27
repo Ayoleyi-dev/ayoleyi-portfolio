@@ -1,5 +1,5 @@
 import React from 'react';
-import { email, websites } from '../content';
+import { businessPage, email, websites } from '../content';
 import Links from './Links';
 
 const Websites = () => (
@@ -25,6 +25,9 @@ const Websites = () => (
       </div>
       <p className="mt-14 font-display text-2xl">
         Need a website? <a href={`mailto:${email}?subject=Website%20project`} className="link py-1 text-gold">Email me about it</a>
+      </p>
+      <p className="mt-1 text-powder">
+        Own a business? <a href={businessPage} target="_blank" rel="noreferrer" className="link text-cloud">See what I can build for you</a>
       </p>
     </div>
   </section>

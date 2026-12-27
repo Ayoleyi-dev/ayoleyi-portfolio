@@ -1,5 +1,5 @@
 import React from 'react';
-import { cvs, email, profiles } from '../content';
+import { businessPage, cvs, email, profiles } from '../content';
 
 const Contact = () => (
   <footer id="contact" className="on-dark bg-night text-cloud">
@@ -10,6 +10,7 @@ const Contact = () => (
         <a href={`mailto:${email}`} className="button mt-7 bg-gold text-night hover:bg-cloud">Email me</a>
         <p className="mt-4 flex flex-wrap gap-x-6 text-powder">
           {profiles.map((p) => <a key={p.href} href={p.href} target="_blank" rel="noreferrer" className="link">{p.label}</a>)}
+          <a href={businessPage} target="_blank" rel="noreferrer" className="link">My page for business owners</a>
         </p>
       </div>
       <div>
