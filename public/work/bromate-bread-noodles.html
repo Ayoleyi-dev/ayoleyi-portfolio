@@ -62,7 +62,31 @@ a { color: inherit; }
 .hero h1 { font-size: clamp(2.3rem, 5.4vw, 3.8rem); line-height: 1.06; max-width: 22ch; }
 .hero .standfirst { margin-top: 1.4rem; max-width: 46rem; font-size: 1.2rem; color: var(--powder); }
 .hero .standfirst p { margin: 0 0 0.9rem; }
-.hero .meta { margin-top: 2rem; font-size: 0.95rem; color: var(--haze); }
+
+/* Byline sits directly under the headline, where a reader arriving from a
+   shared link looks for who wrote this. */
+.hero .byline {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 0.9rem;
+  margin-top: 1.3rem; padding-top: 1.1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 1.05rem; color: var(--powder);
+}
+.hero .byline .who { font-size: 1.15rem; color: var(--cloud); }
+.hero .byline .who a {
+  color: #fff; font-weight: 650; text-decoration: underline;
+  text-decoration-color: var(--gold); text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+.hero .byline .who a:hover { text-decoration-thickness: 3px; }
+.hero .byline .when { color: var(--haze); font-size: 0.97rem; }
+.hero .byline .more {
+  margin-left: auto; font-size: 0.97rem; font-weight: 600;
+  color: var(--gold); text-decoration: underline;
+  text-underline-offset: 0.3em; white-space: nowrap;
+}
+@media (max-width: 40rem) {
+  .hero .byline .more { margin-left: 0; }
+}
 
 section { padding-block: 3.5rem; }
 section + section { border-top: 1px solid var(--rule); }
@@ -208,7 +232,7 @@ footer a { color: var(--gold); }
 
 <div class="top on-dark">
   <div class="wrap">
-    <a href="/">&larr; Ayoleyi Gbenga-Ayodeji</a>
+    <a href="/">&larr; Ayoleyi Gbenga-Ayodeji's portfolio</a>
     <a href="https://github.com/Ayoleyi-dev/bromate-acrylamide-exposure-study">Code and data on GitHub</a>
   </div>
 </div>
@@ -217,6 +241,11 @@ footer a { color: var(--gold); }
   <div class="wrap">
     <p class="kicker" style="color:var(--gold)">Food safety &amp; data check</p>
     <h1 style="margin-top:1rem">We've been worrying about the wrong things in bread and Indomie.</h1>
+    <p class="byline">
+      <span class="who">By <a href="/">Ayoleyi Gbenga-Ayodeji</a></span>
+      <span class="when">December 2026</span>
+      <a class="more" href="/">See my other work &rarr;</a>
+    </p>
     <div class="standfirst">
       <p>
         If you live in Nigeria you have heard at least one of these: the bread is
@@ -234,7 +263,6 @@ footer a { color: var(--gold); }
         different ones, hiding in plain sight.
       </p>
     </div>
-    <p class="meta">Ayoleyi Gbenga-Ayodeji &middot; December 2026</p>
   </div>
 </header>
 
