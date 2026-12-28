@@ -10,7 +10,10 @@ const Websites = () => (
         {websites.map((w) => (
           <article key={w.name}>
             <a href={w.links[0].href} target="_blank" rel="noreferrer" className="block" tabIndex={-1} aria-hidden="true">
-              <img src={w.image} alt="" width={w.size[0]} height={w.size[1]} loading="lazy" className="aspect-[8/5] w-full object-cover object-top" />
+              <picture>
+                <source srcSet={w.image} type="image/webp" />
+                <img src={w.image.replace('.webp', '.jpg')} alt="" width={w.size[0]} height={w.size[1]} loading="lazy" decoding="async" className="aspect-[8/5] w-full object-cover object-top" />
+              </picture>
             </a>
             <h3 className="mt-5 text-[1.6rem] leading-snug">{w.name}</h3>
             <p className="mt-2 max-w-[36rem] text-powder">{w.summary}</p>

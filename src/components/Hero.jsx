@@ -4,14 +4,18 @@ import { email, mainCv, profiles } from '../content';
 const Hero = () => (
   <section id="top" className="hero on-dark relative overflow-hidden text-cloud">
     <div className="relative mx-auto max-w-[100rem]">
-      <img
-        src="/images/portrait.webp"
-        alt="Mr. Ayoleyi Gbenga-Ayodeji Marvelous"
-        width="842"
-        height="772"
-        fetchPriority="high"
-        className="portrait mx-auto h-[17.5rem] w-full object-cover object-top sm:h-[28rem] lg:absolute lg:right-0 lg:bottom-0 lg:h-full lg:w-[54%]"
-      />
+      {/* The JPG is for iPhones before iOS 14, which can't show WebP. */}
+      <picture>
+        <source srcSet="/images/portrait.webp" type="image/webp" />
+        <img
+          src="/images/portrait.jpg"
+          alt="Mr. Ayoleyi Gbenga-Ayodeji Marvelous"
+          width="842"
+          height="772"
+          fetchPriority="high"
+          className="portrait mx-auto h-[17.5rem] w-full object-cover object-top sm:h-[28rem] lg:absolute lg:right-0 lg:bottom-0 lg:h-full lg:w-[54%]"
+        />
+      </picture>
       <div className="wrap relative -mt-5 pb-12 lg:mt-0 lg:flex lg:min-h-[min(44rem,calc(100svh-3.5rem))] lg:items-center lg:py-16">
         <div className="lg:w-[56%]">
           <h1>

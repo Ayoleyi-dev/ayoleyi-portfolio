@@ -65,6 +65,15 @@
   .slider::-moz-range-thumb { width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--color-night); border: 3px solid var(--color-cloud); }
 }
 
+/* iPhones before iOS 14.5 have no `gap` between flex items, so give them margins instead.
+   They are also the ones without `inset`, which is how they are found here. */
+@supports not (inset: 0) {
+  .flex.flex-wrap > * { margin-right: 1.25rem; margin-bottom: 0.4rem; }
+  .flex.items-baseline > * + *, .flex.items-center > * + * { margin-left: 0.6rem; }
+  .flex.flex-col > * + * { margin-top: 1.25rem; }
+  .flex.flex-col > article + article { margin-top: 5rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }

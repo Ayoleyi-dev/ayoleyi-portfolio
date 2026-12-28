@@ -44,21 +44,21 @@ a { color: inherit; }
 :focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; }
 .on-dark :focus-visible { outline-color: var(--gold); }
 
-.wrap { width: 100%; max-width: 74rem; margin-inline: auto; padding-inline: 1.25rem; }
+.wrap { width: 100%; max-width: 74rem; margin-left: auto; margin-right: auto; padding-left: 1.25rem; padding-right: 1.25rem; }
 .prose { max-width: 44rem; }
 .prose p { margin: 0 0 1.05rem; }
 .link {
-  display: inline-block; padding-block: 0.6rem; font-weight: 600;
+  display: inline-block; padding-top: 0.6rem; padding-bottom: 0.6rem; font-weight: 600;
   text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em;
 }
 .link:hover { text-decoration-thickness: 2px; }
 
 .top { background: var(--night); color: var(--cloud); }
-.top .wrap { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; padding-block: 0.6rem; }
+.top .wrap { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; padding-top: 0.6rem; padding-bottom: 0.6rem; }
 .top a { font-weight: 600; text-decoration: underline; text-underline-offset: 0.3em; }
 
 .hero { background: linear-gradient(180deg, #1f2831 0%, #2a3640 45%, #2e3a43 100%); color: var(--cloud); }
-.hero .wrap { padding-block: 4rem 4.5rem; }
+.hero .wrap { padding-top: 4rem; padding-bottom: 4.5rem; }
 .hero h1 { font-size: clamp(2.3rem, 5.4vw, 3.8rem); line-height: 1.06; max-width: 22ch; }
 .hero .standfirst { margin-top: 1.4rem; max-width: 46rem; font-size: 1.2rem; color: var(--powder); }
 .hero .standfirst p { margin: 0 0 0.9rem; }
@@ -88,7 +88,7 @@ a { color: inherit; }
   .hero .byline .more { margin-left: 0; }
 }
 
-section { padding-block: 3.5rem; }
+section { padding-top: 3.5rem; padding-bottom: 3.5rem; }
 section + section { border-top: 1px solid var(--rule); }
 .section-title { font-size: clamp(1.9rem, 4vw, 2.75rem); line-height: 1.1; }
 .kicker { font-size: 0.88rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--soft); font-weight: 650; }
@@ -190,7 +190,7 @@ details.notes .inner p:last-child { margin-bottom: 0; }
 .thanks p + p { margin-top: 1.1rem; }
 
 footer { background: var(--night); color: var(--powder); }
-footer .wrap { padding-block: 2.5rem; }
+footer .wrap { padding-top: 2.5rem; padding-bottom: 2.5rem; }
 footer a { color: var(--gold); }
 
 @media (max-width: 52rem) {
@@ -213,13 +213,19 @@ footer a { color: var(--gold); }
 
 @media (max-width: 40rem) {
   body { font-size: 1.02rem; }
-  section { padding-block: 2.75rem; }
-  .hero .wrap { padding-block: 2.75rem 3.25rem; }
+  section { padding-top: 2.75rem; padding-bottom: 2.75rem; }
+  .hero .wrap { padding-top: 2.75rem; padding-bottom: 3.25rem; }
   .hero .standfirst { font-size: 1.1rem; }
   figure { padding: 0.85rem; }
   .finding { padding: 1.35rem; }
   .top .wrap { gap: 0.35rem; }
   .top a, footer a.link { min-height: 2.75rem; display: inline-flex; align-items: center; }
+}
+
+/* iPhones before iOS 14.5 have no `gap` between flex items. They also lack `inset`, which is how they are found here. */
+@supports not (inset: 0) {
+  .top a, .hero .byline > * { margin-right: 0.9rem; }
+  details.notes > summary::before { margin-right: 0.6rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -350,7 +356,7 @@ footer a { color: var(--gold); }
     </div>
 
     <figure>
-      <img src="/images/bromate/fig1_bromate_distribution.png"
+      <img src="/images/bromate/fig1_bromate_distribution.png" width="1615" height="714" loading="lazy" decoding="async"
            alt="Dot plot comparing bromate in 50 Benin City loaves and 50 Helsinki loaves. 31 of 50 Nigerian loaves had detectable bromate, spread from about 1 to over 1,000 parts per million. Only 8 of 50 Finnish loaves had any, all at 5.3 or below.">
       <figcaption>
         Each dot is one loaf. The scale is stretched, because the worst Nigerian
@@ -397,7 +403,7 @@ footer a { color: var(--gold); }
     </div>
 
     <figure>
-      <img src="/images/bromate/fig2_margin_of_exposure.png"
+      <img src="/images/bromate/fig2_margin_of_exposure.png" width="1615" height="680" loading="lazy" decoding="async"
            alt="Horizontal bar chart of safety margins. Bromate from an average loaf gives 11 for a heavy bread eater and 31 for a typical one; from a typical loaf, 153 and 434. Acrylamide from one pack of noodles gives 1,063, and from bread 4,963. All fall below the 10,000 target, with bromate far lower than the rest.">
       <figcaption>
         Shorter bar means more concern. How much bread people eat is measured from
@@ -433,7 +439,7 @@ footer a { color: var(--gold); }
 
     <div class="evidence-grid">
       <figure>
-        <img src="/images/bromate/indomie_pack_front.jpg"
+        <img src="/images/bromate/indomie_pack_front.jpg" width="1500" height="1125" loading="lazy" decoding="async"
              alt="Photograph of a 120 g Indomie Chicken Flavour Super Pack bought in Nigeria, priced at 400 naira.">
         <figcaption>
           The actual ₦400, 120&nbsp;g Indomie Chicken Flavour Super Pack sold here
@@ -441,7 +447,7 @@ footer a { color: var(--gold); }
         </figcaption>
       </figure>
       <figure>
-        <img src="/images/bromate/indomie_pack_label.jpg"
+        <img src="/images/bromate/indomie_pack_label.jpg" width="951" height="1500" loading="lazy" decoding="async"
              alt="Close-up of the back nutrition table showing 430 kcal and 4 g salt per 100 g, alongside added vitamins.">
         <figcaption>
           The back panel: 430&nbsp;kcal and 4&nbsp;g of salt per 100&nbsp;g, added
@@ -464,7 +470,7 @@ footer a { color: var(--gold); }
     </div>
 
     <figure>
-      <img src="/images/bromate/fig3_indomie_vs_limits.png"
+      <img src="/images/bromate/fig3_indomie_vs_limits.png" width="1615" height="646" loading="lazy" decoding="async"
            alt="Meter chart. One 120 g pack of Indomie reaches 94% of the WHO daily sodium limit and 38% of the saturated fat limit. Two packs reach 189% of sodium and 76% of saturated fat.">
       <figcaption>
         Two packs in a day puts you at 189% of the WHO sodium limit, which over years
@@ -486,7 +492,7 @@ footer a { color: var(--gold); }
     </div>
 
     <figure>
-      <img src="/images/bromate/fig4_fortification.png"
+      <img src="/images/bromate/fig4_fortification.png" width="1615" height="748" loading="lazy" decoding="async"
            alt="Horizontal bar chart of micronutrients per 120 g pack as a percentage of daily value: riboflavin 124%, niacin 62%, thiamin 61%, vitamin B6 47%, vitamin A 46%, folic acid 38%, vitamin B12 34%, pantothenate 18%, iron 11%, zinc 11%, calcium 2%.">
       <figcaption>
         Taken from the printed pack. Genuinely fortified, just weakest exactly where
@@ -825,7 +831,9 @@ footer a { color: var(--gold); }
     var bar = nav.querySelector('.secnav-scroll');
     if (!chip || !bar || bar.scrollWidth <= bar.clientWidth) return;
     var left = chip.offsetLeft - (bar.clientWidth - chip.offsetWidth) / 2;
-    bar.scrollTo({ left: Math.max(0, left), behavior: smooth ? 'smooth' : 'auto' });
+    // iPhones before iOS 14 can't take these options.
+    if (smooth && 'scrollBehavior' in document.documentElement.style) bar.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+    else bar.scrollLeft = Math.max(0, left);
   }
 
   // The section you are reading is the LAST one whose top has passed under

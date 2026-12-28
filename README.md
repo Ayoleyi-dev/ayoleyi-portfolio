@@ -8,7 +8,7 @@ Built with React, Vite and Tailwind CSS. Vercel deploys automatically on every p
 ```bash
 npm install        # first time only
 npm run dev        # local site at http://localhost:5173
-npm run build      # production build (run before pushing to catch errors)
+npm run build      # production build, then writes the page into its HTML (run before pushing to catch errors)
 npm run lint       # code checks
 npm run cv         # rebuild the four CV PDFs from cv/*.html
 ```
@@ -34,6 +34,7 @@ npm run cv         # rebuild the four CV PDFs from cv/*.html
 │   ├── images/             Project images and profile photo
 │   ├── videos/             Project demo videos
 │   └── work/               Long-form case studies as standalone HTML (not part of the React app)
+├── scripts/prerender.mjs   Runs after the build, so the page shows before its script loads, or without it
 └── cv/                     Editable CV sources (see cv/README.md)
 ```
 
@@ -45,7 +46,7 @@ npm run cv         # rebuild the four CV PDFs from cv/*.html
 | Add or change a project | `projects` (each needs a `group` and a chart in `Charts.jsx`), `websites` or `moreWork` (each needs a `group`) in `src/content.js` |
 | Update the GetStudyTools counts (tools, tests) | `websites` in `src/content.js`, and the web development and comprehensive CVs |
 | Use a new symbol or accented letter | The fonts only hold basic Latin and ₦, so anything else shows in a fallback font |
-| Add a website image | Put it in `public/images/`, then set `image` and `size` in `websites` |
+| Add a website image | Put it in `public/images/`, then set `image` and `size` in `websites`. It needs a `.webp` and a `.jpg` with the same name, because iPhones before iOS 14 can't show WebP |
 | Add a long-form case study | A standalone HTML file in `public/work/`. It is served as-is at `/work/<name>.html`, outside the React build, so it inlines its own copy of the design tokens from `src/index.css` — if you change a colour or font there, update the case studies too. Link it from the project's `links` in `content.js`. |
 | Change headline / current role | `src/components/Hero.jsx` |
 | Change the picture shown when the link is shared | `public/images/share.jpg`, 1200 × 630. Keep the face and words in the middle 600 px, because some apps crop it to a square. Give a new picture a new file name, since apps remember the old one |
@@ -60,6 +61,10 @@ npm run cv         # rebuild the four CV PDFs from cv/*.html
 2. If you touched a CV, run `npm run cv` and open the PDF in `public/` to check it is still one page.
 3. Run `npm run build` to make sure nothing is broken.
 4. Commit and push to `main`; Vercel redeploys in a minute or two.
+
+## Old phones
+
+The site has to open on iPhones back to iOS 12. `vite.config.js` sets that, and turns Tailwind's `@layer` styles into plain ones, because iPhones before iOS 15.4 ignore everything inside `@layer` and show a blank-looking page. Keep both settings when upgrading Vite or Tailwind.
 
 ## Content rules
 
