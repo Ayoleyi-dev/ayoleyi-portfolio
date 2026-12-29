@@ -238,13 +238,13 @@ export const roles = [
   {
     role: 'Data analyst consultant',
     org: 'Silver Lue',
-    dates: '2025 to 2026',
+    dates: 'Nov 2025 to 2026',
     text: 'Project-based. Turned campaign metrics into recommendations for better marketing.',
   },
   {
     role: 'Developer and data analyst',
     org: 'Sonofiam',
-    dates: '2025 to 2026',
+    dates: 'Apr 2025 to 2026',
     text: 'Project-based. Built the online store and ran the analysis behind its price ranges.',
   },
 ];
