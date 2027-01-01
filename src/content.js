@@ -219,7 +219,7 @@ export const moreWork = [
 export const roles = [
   {
     role: 'Data analyst',
-    org: 'She Drives',
+    org: 'SheDrives',
     dates: 'Aug 2026 to now',
     text: 'Full-time and remote, at a women-focused ride-hailing startup. I clean and report the data, track rider activity and growth, and prepare numbers for investor updates.',
   },

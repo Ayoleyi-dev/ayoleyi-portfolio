@@ -71,4 +71,4 @@ The site has to open on iPhones back to iOS 12. `vite.config.js` sets that, and 
 
 - Every claim on the site and CVs should be backed by the linked repo — interviewers click through.
 - Label synthetic or simulated data as such.
-- Don't publish employer-confidential numbers (e.g. She Drives rider counts or investor figures).
+- Don't publish employer-confidential numbers (e.g. SheDrives rider counts or investor figures).
