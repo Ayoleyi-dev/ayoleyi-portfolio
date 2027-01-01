@@ -34,6 +34,7 @@ npm run cv         # rebuild the four CV PDFs from cv/*.html
 │   ├── images/             Project images and profile photo
 │   ├── videos/             Project demo videos
 │   └── work/               Long-form case studies as standalone HTML (not part of the React app)
+├── vercel.json             Addresses end in `/`, and the case study's old `.html` address leads to the new one
 ├── scripts/prerender.mjs   Runs after the build, so the page shows before its script loads, or without it
 └── cv/                     Editable CV sources (see cv/README.md)
 ```
@@ -47,7 +48,7 @@ npm run cv         # rebuild the four CV PDFs from cv/*.html
 | Update the GetStudyTools counts (tools, tests) | `websites` in `src/content.js`, and the web development and comprehensive CVs |
 | Use a new symbol or accented letter | The fonts only hold basic Latin and ₦, so anything else shows in a fallback font |
 | Add a website image | Put it in `public/images/`, then set `image` and `size` in `websites`. It needs a `.webp` and a `.jpg` with the same name, because iPhones before iOS 14 can't show WebP |
-| Add a long-form case study | A standalone HTML file in `public/work/`. It is served as-is at `/work/<name>.html`, outside the React build, so it inlines its own copy of the design tokens from `src/index.css` — if you change a colour or font there, update the case studies too. Link it from the project's `links` in `content.js`. |
+| Add a long-form case study | A standalone page at `public/work/<name>/index.html`, so its address is `/work/<name>/` with no `.html`. It is served as-is, outside the React build, so it inlines its own copy of the design tokens from `src/index.css` — if you change a colour or font there, update the case studies too. Link it from the project's `links` in `content.js`. |
 | Change headline / current role | `src/components/Hero.jsx` |
 | Change the picture shown when the link is shared | `public/images/share.jpg`, 1200 × 630. Keep the face and words in the middle 600 px, because some apps crop it to a square. Give a new picture a new file name, since apps remember the old one |
 | Change the Google / LinkedIn preview text | the three `description` tags in `index.html` |

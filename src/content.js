@@ -3,7 +3,7 @@ const GH = 'https://github.com/Ayoleyi-dev';
 const MA = 'https://ayoleyi-dev.github.io/Marvelous-Ascent';
 
 // For business owners rather than recruiters: what I build, and how to reach me on WhatsApp.
-export const businessPage = `${MA}/ayoleyi.html`;
+export const businessPage = `${MA}/ayoleyi/`;
 
 export const email = 'ayoleyi05@gmail.com';
 export const mainCv = '/Ayoleyi_Data_Analytics_CV.pdf';
@@ -52,7 +52,7 @@ export const projects = [
     checked:
       'Bromate gives a safety buffer — a margin of exposure — of 11 to 434 against the 10,000 that regulators want, depending on whether you take a typical loaf or the sample mean, and a typical or heavy bread eater. Bread intake is measured from GHS-Panel Wave 5 rather than assumed. The bromate reference dose is provisional, so the ordering is solid and the exact figures are not. Margin-of-exposure and percentage-of-limit results are reported side by side and never combined, because they rest on different assumptions. My extraction of the source table reproduces exactly the 15 samples above 10 µg/g that the paper’s own discussion reports. Sixteen limitations were registered before the results were finalised, each named against the claim it threatens; four were later closed by obtaining primary data, including photographing a Nigerian pack after foreign retailer listings disagreed with each other. The pack declares salt rather than sodium, so sodium is derived at ×0.3934 and checked back against the label’s own printed daily value. Two discrepancies in the source table could not be put to its authors - the paper, the journal page and the repository copy all carry no reachable contact address - so both are reported unresolved; a sensitivity analysis shows neither affects the result.',
     links: [
-      { label: 'Read the case study', href: '/work/bromate-bread-noodles.html' },
+      { label: 'Read the case study', href: '/work/bromate-bread-noodles/' },
       { label: 'View the code', href: `${GH}/bromate-acrylamide-exposure-study` },
     ],
   },
@@ -113,7 +113,7 @@ export const projects = [
     checked:
       'An Excel version of the same week gives the same totals. Browser tests add sales, part payments, expenses and wrong entries, then compare every figure and the size of every chart slice with the expected answer, from small phones to laptops. What people type is never sent or saved.',
     links: [
-      { label: 'Try the money tracker', href: `${MA}/money-tracker.html` },
+      { label: 'Try the money tracker', href: `${MA}/money-tracker/` },
       { label: 'View the code', href: `${GH}/Marvelous-Ascent/blob/main/money-tracker.js` },
     ],
   },
@@ -130,7 +130,7 @@ export const websites = [
     more: 'Grading and admission rules link to the official page they came from. Where a university publishes no formula, the site says so. Over 230 unit tests and an automated browser run-through check it. It launched in December 2026, so I make no traffic claims yet.',
     links: [
       { label: 'Visit the site', href: 'https://getstudytools.com' },
-      { label: 'Read the case study', href: `${MA}/work/getstudytools.html` },
+      { label: 'Read the case study', href: `${MA}/work/getstudytools/` },
     ],
   },
   {
@@ -144,7 +144,7 @@ export const websites = [
     credit: 'Artwork © SonofIAM',
     links: [
       { label: 'Visit the site', href: 'https://www.sonofiam.com' },
-      { label: 'Read the case study', href: `${MA}/work/sonofiam.html` },
+      { label: 'Read the case study', href: `${MA}/work/sonofiam/` },
     ],
   },
   {
@@ -157,7 +157,7 @@ export const websites = [
     more: 'One service sets every price and booking rule on the server, so the storefront, the kiosk and the dashboard can never disagree about what something costs. 26 automated tests cover the API.',
     links: [
       { label: 'Demo', href: 'https://ayoleyi-dev.github.io/suprema-platform/' },
-      { label: 'Case study', href: `${MA}/work/suprema.html` },
+      { label: 'Case study', href: `${MA}/work/suprema/` },
       { label: 'Code', href: `${GH}/suprema-platform` },
     ],
   },
